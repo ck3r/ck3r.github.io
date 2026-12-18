@@ -1,12 +1,12 @@
-# ____  _____ ____ ____  _____ _____ 
-#/ ___|| ____/ ___|  _ \| ____|_   _|
-#\___ \|  _|| |   | |_) |  _|   | |  
-# ___) | |__| |___|  _ <| |___  | |  
-#|____/|_____\____|_| \_\_____| |_|  
-# Congrats on looking here!
-# FLAG{} or HINT... todo
+#   ____ _  _______ ____
+#  / ___| |/ /___ /|  _ \
+# | |   | ' /  |_ \| |_) |
+# | |___| . \ ___) |  _ <
+#  \____|_|\_\____/|_| \_\
+#
+# Hello, robot. Say hi: h@ck3r.dev
+
 User-agent: *
-# fake page
-Disallow: /private/super-secret-login-dont-look/
-# block all SEO
-Disallow: /
+Allow: /
+
+Sitemap: https://ck3r.dev/sitemap.xml

@@ -1,0 +1,5 @@
+Contact: mailto:h@ck3r.dev
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ck3r.dev/.well-known/security.txt
+Policy: https://ck3r.dev/support/#security

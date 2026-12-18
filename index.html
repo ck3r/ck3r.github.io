@@ -3,199 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unreachable</title>
-<style>
-  /* ===== Mobile-first: readable by default ===== */
-  html, body {
-    min-height: 100%;
-    margin: 0;
-    background: #1b1c1e;
-    color: #e6e6e6;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 17px; /* Bootstrap-ish base */
-  }
-
-  body {
-    display: flex;
-    justify-content: center;
-  }
-
-  main {
-    width: 100%;
-    max-width: 560px;
-    padding: 64px 24px;
-  }
-
-  /* Icon */
-  .glyph {
-    font-size: 48px;
-    opacity: 0.6;
-    margin-bottom: 28px;
-  }
-
-  /* Heading */
-  h1 {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.25;
-    margin: 0 0 16px;
-  }
-
-  /* Body text */
-  p {
-    font-size: 1rem; /* 17px */
-    line-height: 1.6;
-    opacity: 0.85;
-    margin: 0 0 14px;
-  }
-
-  /* Status */
-  .status {
-    font-size: 0.75rem; /* ~13px */
-    letter-spacing: 0.12em;
-    opacity: 0.6;
-    margin-top: 20px;
-  }
-
-  /* Button */
-  a {
-    display: inline-block;
-    margin-top: 36px;
-    padding: 14px 26px;
-    border-radius: 999px;
-    border: 1px solid #3a3b3d;
-    background: transparent;
-    color: #e6e6e6;
-    font-size: 1rem;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  a:hover {
-    background: #2a2b2e;
-  }
-
-  /* ASCII art: hide on phones */
-  pre {
-    display: none;
-  }
-
-  /* ===== Larger screens: tighten density ===== */
-  @media (min-width: 768px) {
-    html {
-      font-size: 15px; /* denser desktop */
-    }
-
-    main {
-      padding: 72px 40px;
-    }
-
-    h1 {
-      font-size: 22px;
-    }
-
-    .glyph {
-      font-size: 40px;
-    }
-
-    pre {
-      display: block;
-      margin-top: 32px;
-      font-size: 10px;
-      line-height: 1.25;
-      opacity: 0.12;
-      overflow-x: auto;
-    }
-  }
-</style>
+<title>ck3r — small tools for signals, codes, and the odd corners of the web</title>
+<meta name="description" content="ck3r is an independent developer making small tools for signals, codes, and the odd corners of the web. Home of dot-da.sh and wxr.fm.">
+<link rel="canonical" href="https://ck3r.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/">
+<meta property="og:title" content="ck3r">
+<meta property="og:description" content="Small tools for signals, codes, and the odd corners of the web.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  // Set the theme before paint: saved choice, else the system setting.
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <!---------------------------
-#############################
-#---##############---------##
-#---############--###########
-#---############--###-----###
-#---############--##---###--#
-#---############--##----##--#
-#---############--##----##--#
-#---##------####--##----##--#
-#-----####----##--##----##--#
-#---#######---##--##----##--#
-#---#######---##--###--###--#
-#---#######---##--########--#
-#---#######---####---------##
-#############################
-############---##############
-############---##############
-############---##############
-###-----####---##############
-######---###---##############
-#######---##---##############
-#########------###--------###
-#######---##---#----####----#
-######---###---##########---#
-#####---####---##########---#
-###---######---#----####----#
-#------#####---###--------###
-#############################
-#--------------##############
-###########---###############
-########---##################
-#####---#####################
-##----------#################
-###########---###############
-############---##---##------#
-############---##-----###---#
-############---##---#########
-############---##---#########
-#----######---###---#########
-###---------#####---#########
-#############################
-#---#########################
-#---#########################
-#---#########################
-#---#########################
-#---#########################
-#---#########################
-#---##-------################
-#-----#####----##############
-#---########---##############
-#---########---######---#####
-#----######----#####-----####
-#---#--------########---#####
-#############################
-#############################
-#############################
-#############################
-#############################
-#############################
-###----------###---######---#
-#----#######---#---######---#
-#---#--------####---####---##
-#---##############---##---###
-#---########---####------####
-###----------#######----#####
-#############################
----------------------------->
-  <main>
-    <div class="glyph">⊘</div>
-    <h1>Destination unavailable</h1>
-    <p>
-      <strong>ck3r.dev</strong> is not responding.
-      Name resolution failed or the endpoint is offline.
-    </p>
-    <p class="status">RESOLUTION_PENDING</p>
-    <a href="web+ckr://⬆️⬆️⬇️⬇️⬅️➡️⬅️➡️🅰️🅱️">Retry</a>
-        <pre class="">
- █████       █████████           █████       ████████                   █████                     
-░░███       ███░░░░░░           ░░███       ███░░░░███                 ░░███                      
- ░███████  ░███ ██████   ██████  ░███ █████░░░    ░███ ████████      ███████   ██████  █████ █████
- ░███░░███ ░███░███░███ ███░░███ ░███░░███    ██████░ ░░███░░███    ███░░███  ███░░███░░███ ░░███ 
- ░███ ░███ ░███░███░███░███ ░░░  ░██████░    ░░░░░░███ ░███ ░░░    ░███ ░███ ░███████  ░███  ░███ 
- ░███ ░███ ░███░░░ ░███░███  ███ ░███░░███  ███   ░███ ░███        ░███ ░███ ░███░░░   ░░███ ███  
- ████ █████░░█████████ ░░██████  ████ █████░░████████  █████     ██░░████████░░██████   ░░█████   
-░░░░ ░░░░░  ░░░░░░░░░   ░░░░░░  ░░░░ ░░░░░  ░░░░░░░░  ░░░░░     ░░  ░░░░░░░░  ░░░░░░     ░░░░░    
-</pre>
+<!--
+   _      ____       _    _____
+  | |__  / __ \  ___| | _|___ / _ __
+  | '_ \/ / _` |/ __| |/ / |_ \| '__|
+  | | | | | (_| | (__|   < ___) | |
+  |_| |_|\ \__,_|\___|_|\_\____/|_|
+         \____/            .dev
+
+  View-source is how a lot of us learned. Welcome.
+-->
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">INDEX</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main style="display:contents">
+
+    <section aria-labelledby="title">
+      <h1 class="wordmark" id="title">CK3R.DEV</h1>
+      <p class="lede">Small tools for signals, codes, and the odd corners of the web.</p>
+    </section>
+
+    <section id="index" aria-labelledby="index-h">
+      <h2 class="section-head" id="index-h" data-topic="index"><span>Index</span><span>Apps &amp; tools</span></h2>
+      <ol class="index">
+        <li>
+          <a class="row" href="https://dot-da.sh/">
+            <span class="num">01</span>
+            <span class="name">dot-da.sh</span>
+            <span class="meta">web · offline ↗</span>
+            <span class="desc">A Morse code station: key it, type it, hear it, share it. With a full reference and a game for the sending hand. Free, no ads, no tracking.</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://wxr.fm/">
+            <span class="num">02</span>
+            <span class="name">wxr.fm</span>
+            <span class="meta">web ↗</span>
+            <span class="desc">Hackable, real-time weather signals for personal weather stations and mesh networks.</span>
+          </a>
+        </li>
+        <li>
+          <div class="row soon">
+            <span class="num">03</span>
+            <span class="name">vanitee</span>
+            <span class="meta">in progress</span>
+            <span class="desc">A vanity format engine. Coming soon.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 class="section-head" id="contact-h" data-topic="contact"><span>Contact</span><span>Say hi</span></h2>
+      <a class="email" href="mailto:h@ck3r.dev">h@ck3r.dev</a>
+      <ul class="links">
+        <li><a rel="me" href="https://github.com/ck3r">GitHub</a></li>
+        <li><a rel="me" href="https://x.com/ck3r_dev">X</a></li>
+        <li><a rel="me" href="https://www.instagram.com/ck3r_dev/">Instagram</a></li>
+      </ul>
+      <p class="more-link"><a href="/contact/">The long way round →</a></p>
+    </section>
+
   </main>
+
+  <footer class="foot">
+    <div class="barcode" data-barcode="h@ck3r.dev"><div class="human">h@ck3r.dev</div></div>
+    <div class="led-wrap">
+      <span class="label">Time here</span>
+      <span class="led" aria-label="Time on this page">00:00:00:00</span>
+    </div>
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/support/">support</a> · <a href="/privacy/">privacy</a> · no cookies · no tracking</span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
 </body>
 </html>

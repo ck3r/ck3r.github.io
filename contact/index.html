@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — ck3r</title>
+<meta name="description" content="Write to ck3r at h@ck3r.dev, or build a link the long way round: https://h:+1-743@ck3r.dev.">
+<link rel="canonical" href="https://ck3r.dev/contact/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/contact/">
+<meta property="og:title" content="Contact — ck3r">
+<meta property="og:description" content="h@ck3r.dev, and the long way round.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">CONTACT</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <section class="contact" aria-labelledby="title">
+      <h1 class="title" id="title">Contact</h1>
+      <p class="lede">Say hi. A person reads everything that comes in.</p>
+      <a class="email" href="mailto:h@ck3r.dev">h@ck3r.dev</a>
+      <ul class="links">
+        <li><a rel="me" href="https://github.com/ck3r">GitHub</a></li>
+        <li><a rel="me" href="https://x.com/ck3r_dev">X</a></li>
+        <li><a rel="me" href="https://www.instagram.com/ck3r_dev/">Instagram</a></li>
+      </ul>
+    </section>
+
+    <section class="contact" id="long-form" aria-labelledby="long-form-h">
+      <h2 class="section-head" id="long-form-h" data-topic="long form"><span>Long form</span><span>All three ways in</span></h2>
+      <p class="lede">One valid address holds the email, the phone and the website. Pick a part to build a real link from it.</p>
+      <!-- The long way round: a valid URL with all three ways in. assets/longform.js turns it into a link builder. -->
+      <div class="longform" data-longform>
+        <p class="lf-static">https://h:+1-743@ck3r.dev</p>
+      </div>
+    </section>
+
+    <section id="help" aria-labelledby="help-h">
+      <h2 class="section-head" id="help-h" data-topic="help"><span>Help</span><span>Something broken?</span></h2>
+      <div class="prose">
+        <p>For help with an app, the <a href="/support/">support page</a> says what to send and where.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/privacy/">privacy</a> · <a href="mailto:h@ck3r.dev">h@ck3r.dev</a></span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+<script src="/assets/longform.js" defer></script>
+</body>
+</html>

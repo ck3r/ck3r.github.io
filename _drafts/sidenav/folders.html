@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mockup 1 · folder levels — ck3r</title>
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  /* ---------- approach 1: folder levels ---------- */
+  /* as wide as its widest row, closed folders included, so opening one moves nothing */
+  .side { width: max-content; padding: 0 12px 16px 14px; }
+
+  .side-head { display: flex; align-items: center; gap: 0.4ch; height: 44px; flex: none; }
+  .home { font-weight: 700; text-decoration: none; color: var(--ink); }
+  .home:hover { color: var(--accent); }
+
+  .tog {
+    display: inline-flex; align-items: center; gap: 0.6ch;
+    padding: 2px 4px; border: 0; background: transparent;
+    color: var(--muted); font: inherit; letter-spacing: inherit; cursor: pointer;
+  }
+  .tog:hover { color: var(--accent); }
+  .chev { width: 0.7em; height: 0.5em; }   /* no animation: it turns, it doesn't swing */
+  .root-tog[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .sub { flex: none; width: 0.5em; height: 0.75em; margin-left: auto; }   /* "more": right-aligned on the row */
+  [aria-expanded="true"] > .sub { transform: rotate(90deg); }
+
+  /* the tree: lines drawn like a terminal's `tree` */
+  .tree { --row: 26px; --tick: 2.2ch; }
+  .tree ul { list-style: none; margin: 0 0 0 0.5ch; padding: 0; }
+  .tree ul[hidden] { display: block; visibility: hidden; height: 0; overflow: hidden; }  .tree li { position: relative; padding-left: var(--tick); }
+  .tree li::before {             /* ├─ and └─ */
+    content: ""; position: absolute; left: 0; top: 0;
+    width: calc(var(--tick) - 0.6ch); height: calc(var(--row) / 2);
+    border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted);
+  }
+  .tree li:not(:last-child)::after {   /* │ on down to the next sibling */
+    content: ""; position: absolute; left: 0; top: calc(var(--row) / 2); bottom: 0;
+    border-left: 1px solid var(--muted);
+  }
+  .tree li.rule { height: 11px; padding: 0; }
+  .tree li.rule::before { display: none; }
+  .tree li.rule::after { top: 0; }
+  .tree li.rule { background: linear-gradient(var(--wire), var(--wire)) no-repeat calc(var(--tick) + 6px) 50% / calc(100% - var(--tick) - 6px) 1px; }
+
+  .tree a, .tree .row-btn, .tree .up {
+    display: flex; align-items: center; gap: 0.7ch;
+    width: 100%; height: var(--row); padding: 0 6px;
+    border: 0; background: transparent;
+    color: var(--muted); font: inherit; letter-spacing: inherit;
+    text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer;
+  }
+  .tree a:hover, .tree .row-btn:hover { background: var(--ink); color: var(--bg); }
+  .tree .row-btn[aria-expanded="true"] { color: var(--ink); }
+  .tree .row-btn[aria-expanded="true"]:hover { color: var(--bg); }
+  .tree .peek { margin-left: auto; opacity: 0.6; }
+  .tree .lower { letter-spacing: 0; }
+
+  /* where you are: ink, bold, and the site's link underline */
+  .tree [aria-current] { color: var(--ink); font-weight: 700; }
+  .tree [aria-current] .name { text-decoration: underline dotted; text-underline-offset: 4px; }   /* the dotted line under it */
+  .tree .row-btn[aria-expanded="true"] { font-weight: 700; }
+
+  /* every page has its icon; the active one's is bolder */
+  .tree .ico { flex: none; width: 13px; height: 13px; }
+  .tree [aria-current] .ico :not([fill="none"]), .tree .row-btn[aria-expanded="true"] .ico :not([fill="none"]) { stroke: currentColor; stroke-width: 1px; }
+  .tree [aria-current] .ico [fill="none"], .tree .row-btn[aria-expanded="true"] .ico [fill="none"] { stroke-width: 2.4px; }
+
+  /* the # row, open: a plain title in place of the section's name; sections are words alone */
+  .tree .row-title { display: inline; color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-decoration: underline 1px; text-underline-offset: 3px; }
+  .tree .row-btn .now { display: none; }   /* the # row keeps its title, open or shut */
+  .tree .row-btn:hover .row-title { color: inherit; }
+
+  /* everything beneath an open folder steps back */
+  .tree li:has(> .row-btn[aria-expanded="true"]) ~ li { opacity: 0.35; }
+  .tree li:has(> .row-btn[aria-expanded="true"]) ~ li:hover { opacity: 1; }
+  .tree a:hover[aria-current] { color: var(--bg); }
+  .tree .hash { color: var(--accent); }
+  .tree .now { color: var(--ink); letter-spacing: 0; }
+  .tree .row-btn:hover .now { color: inherit; }
+  .tree .up { cursor: default; }
+  .tree .row-btn[aria-expanded="true"] .now { display: none; }
+
+
+  /* ---------- the position ladder, as in rain ----------
+     A tick for the top, then one a section; yours is long. It sits in the
+     column's free space, between the tree and the switch, centred there. */
+  .ladder { margin: auto 0; padding: 20px 0 20px 2px; flex: none; }
+  .side-foot { margin-top: 0; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .ticks a { display: flex; align-items: center; height: 11px; padding: 0 3px; color: var(--muted); text-decoration: none; }
+  .ticks a::after { content: ""; flex: none; width: 8px; height: 1.5px; background: currentColor; transition: width 0.15s; }
+  .ticks a:hover { color: var(--accent); }
+  .ticks a:hover::after { width: 12px; }
+  .ticks a[aria-current]::after { width: 16px; background: var(--ink); }
+
+  /* phone: the column folds back into the bar you know; the tree drops from it */
+  .mini { display: none; }
+  @media (max-width: 719.98px) {
+    .side {
+      flex-direction: row; align-items: center;
+      width: auto; height: 44px; overflow: visible;
+      padding: 0 16px; background: var(--bg);
+      border-right: 0; border-bottom: 1px solid var(--wire);
+    }
+    .side-head { display: none; }
+    .mini { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
+    .mini .sl { width: 1px; height: 1.3em; margin: 0 1.1ch; background: var(--muted); transform: rotate(20deg); flex: none; }
+    .mini .tog { color: var(--ink); padding: 2px 0; }
+    .mini .tog { font-weight: 700; }
+    .mini .tog .name { text-decoration: underline dotted; text-underline-offset: 4px; }
+    .mini-tog[aria-expanded="true"] .chev { transform: rotate(180deg); }   /* ⌄ closed, ⌃ open, after the word */
+    .mini-tog[aria-expanded="true"] ~ * { opacity: 0.35; }
+    .mini .sec { color: var(--muted); }
+    .mini .sec[hidden] { display: none; }
+    .tree {
+      position: absolute; top: 44px; left: 12px;
+      width: min(17rem, calc(100vw - 24px)); max-height: calc(100vh - 60px); overflow-y: auto;
+      padding: 8px 12px 8px 14px;
+      border: 1.5px solid var(--ink); background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink), 4px 0 0 var(--ink);   /* the menu's hard shadow, its side run up to the bar's line */
+    }
+    .tree:not(.open) { display: none; }
+    .tree[hidden].open { display: block; }
+    .side-foot { margin: 0; padding: 0; }
+    /* the ladder lies down: a ruler standing on the bar's line, in the bar's free space */
+    .ladder { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; justify-content: center; margin: 0; padding: 0 1ch; }
+    .ladder[hidden] { display: none; }
+    .ticks { flex-direction: row; align-items: stretch; }
+    .ticks li { display: flex; }
+    .ticks a { align-items: flex-end; justify-content: center; width: 11px; height: auto; padding: 0; }
+    .ticks a::after { width: 1.5px; height: 8px; transition: height 0.15s; }
+    .ticks a:hover::after { width: 1.5px; height: 12px; }
+    .ticks a[aria-current]::after { width: 1.5px; height: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="side" aria-label="site">
+  <div class="side-head">
+    <a href="/" class="home">CK3R.DEV</a>
+    <button class="tog root-tog" type="button" aria-expanded="true" aria-controls="tree" aria-label="all pages">
+      <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.8 6 6.2l4.5-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- phone only: the bar, as it is today -->
+  <nav class="mini" aria-label="where you are">
+    <a href="/" class="home">CK3R.DEV</a>
+    <span class="sl" aria-hidden="true"></span>
+    <button class="tog mini-tog" type="button" aria-expanded="false" aria-controls="tree" aria-label="INDEX: all pages">
+      <span class="name">INDEX</span>
+      <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.8 6 6.2l4.5-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="sl" aria-hidden="true"></span>
+    <span class="sec"><span class="hash" style="color:var(--accent)">#</span> <span class="now lower"></span></span>
+  </nav>
+
+  <nav class="tree" id="tree" aria-label="all pages">
+    <ul>
+      <li>
+        <a href="/" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v2H2zM6 3.5h8v1H6zM2 7h2v2H2zM6 7.5h8v1H6zM2 11h2v2H2zM6 11.5h8v1H6z" fill="currentColor"/></svg><span class="name">INDEX</span></a>
+        <ul>
+          <li>
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="secs">
+              <span class="hash">#</span><span class="now lower"></span><span class="row-title">on this page</span>
+              <svg class="sub" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 1.5 6.2 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="visually-hidden">this page's sections</span>
+            </button>
+            <ul id="secs" hidden>
+              <li><a href="#index" class="lower" data-sec="index"><span class="name">index</span></a></li>
+              <li><a href="#contact" class="lower" data-sec="contact"><span class="name">contact</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <button class="row-btn" type="button" aria-expanded="false" aria-controls="apps">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span class="name">APPS</span>
+          <svg class="sub" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 1.5 6.2 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul id="apps" hidden>
+          <li><a href="/#index"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span class="name">ALL</span></a></li>
+          <li><a href="https://dot-da.sh/" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="2" fill="currentColor"/><path d="M8 7h7v2H8z" fill="currentColor"/></svg><span class="name">DOT-DA.SH</span><span class="peek" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://wxr.fm/" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8c2-4 3-4 5 0s3 4 5 0 3-4 4 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">WXR.FM</span><span class="peek" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </li>
+      <li><a href="/#contact"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2 4 6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">CONTACT</span></a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">SUPPORT</span></a></li>
+      <li><a href="/privacy/"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v7H3z" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">PRIVACY</span></a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="https://github.com/ck3r/ck3r.github.io" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">SOURCE</span><span class="peek" aria-hidden="true">↗</span></a></li>
+      <li><span class="up" title="up a level: you're at the top">..</span></li>
+    </ul>
+  </nav>
+
+  <!-- where you are on the page: a tick for the top, then one a section; yours is long -->
+  <nav class="ladder" aria-label="where you are on this page"><ol class="ticks"></ol></nav>
+
+  <div class="side-foot">
+    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+      <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+    </button>
+    <a class="back" href="index.html">← mockups</a>
+  </div>
+</aside>
+
+<div class="page">
+  <main style="display:contents">
+
+    <section aria-labelledby="title">
+      <h1 class="wordmark" id="title">CK3R.DEV</h1>
+      <p class="lede">Small tools for signals, codes, and the odd corners of the web.</p>
+    </section>
+
+    <section id="index" aria-labelledby="index-h">
+      <h2 class="section-head" id="index-h" data-topic="index"><span>Index</span><span>Apps &amp; tools</span></h2>
+      <ol class="index">
+        <li>
+          <a class="row" href="https://dot-da.sh/">
+            <span class="num">01</span>
+            <span class="name">dot-da.sh</span>
+            <span class="meta">web · offline ↗</span>
+            <span class="desc">A Morse code station: key it, type it, hear it, share it. With a full reference and a game for the sending hand. Free, no ads, no tracking.</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://wxr.fm/">
+            <span class="num">02</span>
+            <span class="name">wxr.fm</span>
+            <span class="meta">web ↗</span>
+            <span class="desc">Hackable, real-time weather signals for personal weather stations and mesh networks.</span>
+          </a>
+        </li>
+        <li>
+          <div class="row soon">
+            <span class="num">03</span>
+            <span class="name">vanitee</span>
+            <span class="meta">in progress</span>
+            <span class="desc">A vanity format engine. Coming soon.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 class="section-head" id="contact-h" data-topic="contact"><span>Contact</span><span>Say hi</span></h2>
+      <a class="email" href="mailto:h@ck3r.dev">h@ck3r.dev</a>
+      <ul class="links">
+        <li><a rel="me" href="https://github.com/ck3r">GitHub</a></li>
+        <li><a rel="me" href="https://x.com/ck3r_dev">X</a></li>
+        <li><a rel="me" href="https://www.instagram.com/ck3r_dev/">Instagram</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="barcode" data-barcode="h@ck3r.dev"><div class="human">h@ck3r.dev</div></div>
+    <div class="led-wrap">
+      <span class="label">Time here</span>
+      <span class="led" aria-label="Time on this page">00:00:00:00</span>
+    </div>
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/support/">support</a> · <a href="/privacy/">privacy</a> · no cookies · no tracking</span>
+    </div>
+  </footer>
+</div>
+
+<script src="../../assets/site.js" defer></script>
+<script src="mock.js?v=ladder"></script>
+<script>
+  /* folders open in place */
+  const tree = document.getElementById("tree");
+  for (const b of document.querySelectorAll(".row-btn, .root-tog")) {
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !open;
+    });
+  }
+
+  /* the ladder; on a phone it hides if the bar has no room for it */
+  const ladder = document.querySelector(".ladder");
+  const setLadder = makeLadder(ladder.querySelector(".ticks"));
+  const fitLadder = () => {
+    ladder.hidden = false;
+    if (matchMedia("(max-width: 719.98px)").matches && ladder.scrollWidth > ladder.clientWidth + 1) ladder.hidden = true;
+  };
+  addEventListener("resize", fitLadder);
+
+  /* the # row follows the scroll; collapsed, it names the section you're in */
+  followSections((now) => {
+    setLadder(now);
+    for (const n of document.querySelectorAll(".now")) n.textContent = now ? now.name : "";
+    document.querySelector(".mini .sec").hidden = false;
+    for (const a of document.querySelectorAll("#secs a")) {
+      if (now && a.dataset.sec === now.id) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+    fitLadder();
+  });
+
+  /* phone: the bar's INDEX opens the tree as its menu */
+  const mini = document.querySelector(".mini-tog");
+  const setMenu = (open) => {
+    mini.setAttribute("aria-expanded", String(open));
+    tree.classList.toggle("open", open);
+  };
+  mini.addEventListener("click", () => setMenu(!tree.classList.contains("open")));
+  document.addEventListener("pointerdown", (e) => {
+    if (tree.classList.contains("open") && !tree.contains(e.target) && !mini.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tree.classList.contains("open")) { setMenu(false); mini.focus(); } });
+  tree.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+</script>
+</body>
+</html>

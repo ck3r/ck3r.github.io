@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — ck3r</title>
+<meta name="description" content="What ck3r.dev and ck3r's apps do with your data: no accounts, no cookies, no tracking.">
+<link rel="canonical" href="https://ck3r.dev/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/privacy/">
+<meta property="og:title" content="Privacy — ck3r">
+<meta property="og:description" content="No accounts, no cookies, no tracking.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">PRIVACY</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <section>
+      <h1 class="title">Privacy</h1>
+      <p class="lede">No accounts, no cookies, no tracking scripts, no ads. Nothing sold or shared.</p>
+      <p class="stamp">Last changed 12 December 2026</p>
+    </section>
+
+    <section id="this-site" aria-labelledby="this-site-h">
+      <h2 class="section-head" id="this-site-h" data-topic="this site"><span>ck3r.dev</span><span>This site</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Nothing about you is collected.</strong> There are no analytics, no tracking pixels, and no cookies.</li>
+          <li><strong>Two things are kept, in your browser:</strong> whether you switched the lights ON or OFF (local storage, key <code>theme</code>), and which navigation you picked: bar, tree or rain (key <code>nav</code>). Neither leaves your device. Clearing this site's data in your browser removes them.</li>
+          <li><strong>The “Time here” counter</strong> counts in the open tab and is never stored or sent.</li>
+          <li><strong>Everything the site needs comes from ck3r.dev.</strong> No fonts, scripts or images are loaded from anyone else.</li>
+          <li><strong>Hosting.</strong> The site is served by GitHub Pages. Like any web host, GitHub may keep ordinary request logs (IP address, time, browser) under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-h">
+      <h2 class="section-head" id="apps-h" data-topic="apps"><span>Apps</span><span>Each has its own policy</span></h2>
+      <div class="prose">
+        <p>Each app says exactly what it does with your data on its own privacy page, written for that app.</p>
+        <dl class="policies">
+          <dt><a href="https://dot-da.sh/">dot-da.sh</a></dt>
+          <dd><a href="https://dot-da.sh/privacy/">dot-da.sh/privacy</a>: the site, the browser extension and the Android app.</dd>
+          <dt><a href="https://wxr.fm/">wxr.fm</a></dt>
+          <dd>Its own policy is coming. Until then, ask anything at <a href="mailto:h@ck3r.dev">h@ck3r.dev</a>.</dd>
+        </dl>
+        <p>Where an app's page and this one differ, the app's page is the one that applies to that app.</p>
+      </div>
+    </section>
+
+    <section id="email" aria-labelledby="email-h">
+      <h2 class="section-head" id="email-h" data-topic="email"><span>Email</span><span>If you write</span></h2>
+      <div class="prose">
+        <p>If you write to <a href="mailto:h@ck3r.dev">h@ck3r.dev</a>, your address and message are used to reply to you, and for nothing else. They are never added to a mailing list or shared. Mail is hosted by <a href="https://proton.me/legal/privacy">Proton</a>.</p>
+        <p>Ask, and your messages will be deleted.</p>
+      </div>
+    </section>
+
+    <section id="changes" aria-labelledby="changes-h">
+      <h2 class="section-head" id="changes-h" data-topic="changes"><span>Changes</span><span>History</span></h2>
+      <div class="prose">
+        <p>If any of this changes, this page will say so first, with the date at the top.</p>
+        <p>The history of every change is public, in <a href="https://github.com/ck3r/ck3r.github.io/commits/main/privacy/index.html">this page's source</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/support/">support</a> · <a href="mailto:h@ck3r.dev">h@ck3r.dev</a></span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

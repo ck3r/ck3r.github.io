@@ -1,0 +1,60 @@
+/* Shared by the sidenav mockups: the home page beside a nav column.
+   Loaded after the real ../../ck3r.github.io/assets/site.css. Throwaway. */
+
+body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* the nav column */
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--wire);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  z-index: 20;
+}
+
+.side-foot {
+  margin-top: auto;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.side-foot .back { color: var(--muted); font-size: 11px; text-decoration: none; }
+.side-foot .back:hover { color: var(--accent); }
+
+/* the page, sized to its own column rather than the window */
+.page { container-type: inline-size; margin: 0; width: 100%; }
+.wordmark { font-size: clamp(3.4rem, 15.5cqi, 11rem); }
+.email { font-size: clamp(2rem, 7cqi, 4.5rem); }
+main section[id] { scroll-margin-top: 24px; }
+
+/* "would go to /support/": the mockup stays put */
+.flash {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  padding: 6px 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 12px var(--mono);
+  letter-spacing: 0.06em;
+}
+.flash[hidden] { display: none; }
+
+@media (max-width: 719.98px) {
+  body { display: block; }
+  .side-foot .back { display: none; }
+}

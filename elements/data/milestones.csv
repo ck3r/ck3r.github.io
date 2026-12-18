@@ -1,0 +1,131 @@
+symbol,date,users,metric,confidence,source,note
+Ak,2026-12-15,35208,registered,C,https://www.fedidb.org/software/akkoma,"FediDB snapshot, 375 servers"
+Ak,2026-12-15,2472,MAU,C,https://www.fedidb.org/software/akkoma,FediDB snapshot
+Am,2006-06,63000000,users,D,https://avc.com/2007/11/the-biggest-soc/,"secondhand (AVC quoting Wikipedia, 2007); sources range 34M-100M"
+Be,,56000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1386367028,"infobox, no date"
+Br,2022-08,21600000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390073567,10M DAU
+Br,2022-08,73500000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390073567,"peak, July-August 2022"
+Br,2023-02,47800000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390073567,13M DAU
+Br,2024-01,23000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390073567,
+Bs,2023-09,1000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,
+Bs,2023-11,2000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,
+Bs,2024-10,13000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,
+Bs,2025-04,35000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,
+Bs,2025-08,38500000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,
+Bs,2026-12,48000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389547379,"""over 48 million""; MAU much lower (tracker estimates ~5M)"
+Bw,2026-12-15,36282,registered,C,https://www.fedidb.org/software/bookwyrm,"FediDB snapshot, 69 servers"
+Bw,2026-12-15,637,MAU,C,https://www.fedidb.org/software/bookwyrm,FediDB snapshot
+Da,,110000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390624130,"infobox, no date"
+Dc,2021,350000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390226339,
+Dc,2024,227000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390226339,
+Di,,859000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1388566536,not on FediDB (diaspora* does not use ActivityPub)
+Dr,,16000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1381830874,"infobox, no date"
+Fb,2008,100000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391267421,
+Fb,2010-07,500000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391267421,
+Fb,2012-10,1000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391267421,
+Fb,2017-06,2000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391267421,
+Fb,2026-03,3070000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391267421,
+Fi,2026-12-15,22326,registered,C,https://www.fedidb.org/software/friendica,"FediDB snapshot, 85 servers"
+Fi,2026-12-15,3345,MAU,C,https://www.fedidb.org/software/friendica,FediDB snapshot
+Fl,,112000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1386460204,"infobox, no date"
+Fl,2019-05,100000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1386460204,"""100+ million accounts"" migrated to SmugMug"
+Fr,2008,115000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390191301,"""more than 115 million"""
+Fr,2010-06,8200000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390191301,infobox
+Fw,2026-12-15,2450,registered,C,https://www.fedidb.org/software/funkwhale,"FediDB snapshot, 25 servers"
+Fw,2026-12-15,103,MAU,C,https://www.fedidb.org/software/funkwhale,FediDB snapshot
+Gh,2013-01,3000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390264630,
+Gh,2025-05,150000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390264630,
+Gp,2011-07,10000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390076275,two weeks after launch
+Gp,2011-10,40000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390076275,
+Gp,2011-12,90000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390076275,
+Gp,2013-10,300000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390076275,active in the stream; 540M counted across Google properties
+Gr,2013,16000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1389480290,members at Amazon acquisition
+Gs,2026-12-15,2007,registered,C,https://www.fedidb.org/software/gotosocial,"FediDB snapshot, 605 servers"
+Hz,2026-12-15,10056,registered,C,https://www.fedidb.org/software/hubzilla,"FediDB snapshot, 80 servers"
+Hz,2026-12-15,1110,MAU,C,https://www.fedidb.org/software/hubzilla,FediDB snapshot
+Ig,2010-12,1000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390877183,two months after launch
+Ig,2011,10000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1390877183,
+Ig,2018-06,1000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390877183,
+Ig,2022,2000000000,MAU,A,https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds,per the 3B announcement
+Ig,2025-09,3000000000,MAU,A,https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds,Zuckerberg announcement
+Iq,2001,100000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1388530493,"peak, ""more than 100 million accounts"""
+Iq,2022,11000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1388530493,about 11 million monthly users
+Ir,2001,6000000,concurrent,B,https://en.wikipedia.org/w/index.php?oldid=1387793801,simultaneous users
+Ir,2005,10000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1387793801,2004-2005
+Ir,2021,350000,users,B,https://en.wikipedia.org/w/index.php?oldid=1387793801,around 350k
+Lb,2026-12,35000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391696208,"""over 35 million"""
+Le,2026-12-15,454732,registered,C,https://www.fedidb.org/software/lemmy,"FediDB snapshot, 392 servers"
+Le,2026-12-15,29520,MAU,C,https://www.fedidb.org/software/lemmy,FediDB snapshot
+Lf,2012-03,43000000,registered,C,https://en.wikipedia.org/w/index.php?oldid=1388534957,lower bound: accounts exposed in the 2012 breach
+Li,2007-04,10000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391408629,
+Li,2023-02,310000000,MAU,D,https://en.wikipedia.org/w/index.php?oldid=1391408629,Wikipedia flags this source as unreliable
+Li,2026-03,1300000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391408629,
+Lj,2012,39663771,registered,B,https://en.wikipedia.org/w/index.php?oldid=1386304652,"1,790,795 ""active in some way"""
+Lj,2012,1790795,users,B,https://en.wikipedia.org/w/index.php?oldid=1386304652,"accounts ""active in some way"""
+Md,2022-11,7000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391205187,
+Md,2022-12,2500000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391205187,"peak, early December 2022"
+Md,2023-03,10000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391205187,Wikipedia; FediDB counts fewer (crawled servers only)
+Md,2026-12-15,8795545,registered,C,https://www.fedidb.org/software/mastodon,"FediDB snapshot, 8673 servers"
+Md,2026-12-15,669843,MAU,C,https://www.fedidb.org/software/mastodon,FediDB snapshot
+Mk,2026-12-15,1245825,registered,C,https://www.fedidb.org/software/misskey,"FediDB snapshot, 1058 servers"
+Mk,2026-12-15,1377,MAU,C,https://www.fedidb.org/software/misskey,FediDB snapshot; most servers do not report MAU
+Mm,2015,25000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1389957455,
+Mm,2017-05,60000000,monthly_visitors,B,https://en.wikipedia.org/w/index.php?oldid=1389957455,"unique monthly readers, company figure"
+Mn,2009-06,330000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391564802,Microsoft-reported
+Ms,2007,300000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391628487,"""more than 300 million"""
+Mz,2026-12-15,78603,registered,C,https://www.fedidb.org/software/mobilizon,"FediDB snapshot, 134 servers"
+Pe,2026-12-15,404864,registered,C,https://www.fedidb.org/software/peertube,"FediDB snapshot, 1573 servers"
+Pe,2026-12-15,19717,MAU,C,https://www.fedidb.org/software/peertube,FediDB snapshot
+Pf,2026-12-15,1279849,registered,C,https://www.fedidb.org/software/pixelfed,"FediDB snapshot, 618 servers"
+Pf,2026-12-15,114242,MAU,C,https://www.fedidb.org/software/pixelfed,FediDB snapshot
+Pl,2026-12-15,58204,registered,C,https://www.fedidb.org/software/pleroma,"FediDB snapshot, 248 servers"
+Pl,2026-12-15,2379,MAU,C,https://www.fedidb.org/software/pleroma,FediDB snapshot
+Pn,2013-02,48700000,users,B,https://en.wikipedia.org/w/index.php?oldid=1391084169,comScore
+Pn,2016-10,150000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391084169,
+Pn,2024,553000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391084169,
+Pn,2026-06,640000000,MAU,B,https://www.zacks.com/stock/news/2980559/reddit-gains-from-strong-user-growth-can-it-outpace-pins-snap,"Q2 2026 earnings, via Zacks"
+Pt,2026-04,80000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1384562851,not all paying; ~3M monthly active patrons
+Qu,2020,300000000,monthly_visitors,B,https://en.wikipedia.org/w/index.php?oldid=1391134414,
+Rd,2025,121400000,DAUq,B,https://en.wikipedia.org/w/index.php?oldid=1391381553,infobox says DAU; Reddit reports DAUq
+Rd,2026-06,130300000,DAUq,B,https://www.zacks.com/stock/news/2980559/reddit-gains-from-strong-user-growth-can-it-outpace-pins-snap,"Q2 2026 earnings, via Zacks"
+Sc,2026-06,971000000,MAU,B,https://www.zacks.com/stock/news/2980559/reddit-gains-from-strong-user-growth-can-it-outpace-pins-snap,"Q2 2026 earnings, via Zacks; 493M DAU"
+Sc,2026-06,493000000,DAU,B,https://www.zacks.com/stock/news/2980559/reddit-gains-from-strong-user-growth-can-it-outpace-pins-snap,"Q2 2026 earnings, via Zacks"
+Sg,2025,70000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1390167870,approximate
+Sk,2023-02,36000000,DAU,B,https://en.wikipedia.org/w/index.php?oldid=1390528039,"""used by 36 million people each day"""
+Sn,2023,140000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1388217900,"""140 million users monthly"""
+So,2025-06,29000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1388976817,
+Sp,2024,640000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391590065,252M paying
+Sp,2025-12,751000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391590065,290M paying
+Sp,2026-03,788000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391590065,306M paying
+Ss,2021-08,250000,paying,B,https://en.wikipedia.org/w/index.php?oldid=1390436946,
+Ss,2021-11,500000,paying,B,https://en.wikipedia.org/w/index.php?oldid=1390436946,
+St,2015-12,125000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1391166009,"""active accounts"" per Valve"
+St,2017-08,67000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391166009,"33M DAU, 14M peak concurrent"
+Sv,2020,50000000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1388626992,
+Sx,2000,3500000,registered,B,https://en.wikipedia.org/w/index.php?oldid=1383613933,"""at its height"""
+Tg,2014-03,35000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391558687,15M DAU
+Tg,2025-03,1000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391558687,
+Th,2023-07,8000000,DAU,B,https://en.wikipedia.org/w/index.php?oldid=1391403298,after the launch spike fell >80%
+Th,2026-06,500000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391403298,
+Tk,2020-07,800000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391641451,excluding Douyin
+Tk,2021-09,1000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391641451,
+Tk,2026-03,2000000000,MAU,C,https://jingdaily.com/intels/2026-04/29/tiktok-tops-2-billion-users-shop-gmv-climbs-94-in-2025,third-party estimate; TikTok does not publish MAU
+Tv,2020-02,15000000,DAU,B,https://en.wikipedia.org/w/index.php?oldid=1391160520,1.4M average concurrent
+Vm,2021,260000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390806374,1.6M paying subscribers
+Vm,2023,300000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1390806374,infobox
+Vn,2015-12,200000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391009906,"""active users"""
+Wa,2013-02,200000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,"""active users"""
+Wa,2013-12,400000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,
+Wa,2014-08,600000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,
+Wa,2015,900000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,
+Wa,2020-02,2000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,"""active users"""
+Wa,2025-05,3000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391509253,
+Wc,2016,889000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391681014,
+Wc,2018,1000000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391681014,
+Wc,2022-01,1200000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1391681014,
+Wf,2026-12-15,185176,registered,C,https://www.fedidb.org/software/writefreely,"FediDB snapshot, 543 servers"
+Wf,2026-12-15,19817,MAU,C,https://www.fedidb.org/software/writefreely,FediDB snapshot
+X,2012-03,140000000,users,B,https://en.wikipedia.org/w/index.php?oldid=1391276988,
+X,2012-12,200000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391276988,
+X,2026-03,550000000,MAU,C,https://dev.to/atul9015/how-many-people-use-x-in-2026-mau-dau-21oi,"X and Grok combined, per SpaceX S-1 (secondhand); not comparable"
+Yt,2024-01,2700000000,MAU,B,https://en.wikipedia.org/w/index.php?oldid=1391160569,

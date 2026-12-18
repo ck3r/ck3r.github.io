@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Periodic Table of Social Media — ck3r</title>
+<meta name="description" content="Social media services as a periodic table: element number is launch order, dashed tiles have shut down.">
+<link rel="canonical" href="https://ck3r.dev/elements/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/elements/">
+<meta property="og:title" content="The Periodic Table of Social Media — ck3r">
+<meta property="og:description" content="Social media services as elements, in launch order.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* The table is a dark board in either theme: its category colours are
+     made for a dark ground. Everything here is scoped to .board. */
+  .page.wide { max-width: 1312px; }
+  .page.wide .doc { max-width: none; gap: 32px; }
+  .board { --e-bg: #0F100D; --e-fg: #ECE9E0; --e-dim: #A19E94; --e-line: #4A4B44;
+    background: var(--e-bg); color: var(--e-fg); color-scheme: dark;
+    padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px; }
+  .board button:focus-visible { outline: 2px solid var(--e-fg); outline-offset: 2px; }
+  .board .scroll { overflow-x: auto; padding-bottom: 6px; }
+  .board .grid { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(5, auto) 20px auto; gap: 6px; min-width: 1120px; }
+  .board .panel { grid-column: 3 / 13; grid-row: 1 / 4; display: flex; gap: 24px; align-items: center; padding: 8px 12px 8px 20px; min-height: 0; }
+  .board .big { flex: none; width: 150px; height: 170px; border-radius: 10px; border: 2px solid var(--e-line); display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; font-family: var(--mono); transition: background 0.2s, border-color 0.2s; }
+  .board .z { display: flex; justify-content: space-between; font-family: var(--mono); color: var(--e-dim); }
+  .board .big .z { font-size: 13px; }
+  .board .big .sym { font-size: 64px; font-weight: 700; line-height: 1; }
+  .board .big .name { font-family: var(--sans); font-size: 13px; font-weight: 500; }
+  .board .info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .board .info h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .board .info .cat { margin: 0; font-family: var(--mono); font-size: 13px; }
+  .board .info .status { margin: 0; font-size: 14px; line-height: 1.55; color: var(--e-dim); max-width: 48ch; }
+  .board .tile { aspect-ratio: 5 / 6; min-width: 0; border-radius: 6px; color: var(--e-fg); padding: 5px 6px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; cursor: pointer; font: inherit; transition: opacity 0.2s, transform 0.15s; }
+  .board .tile .z { font-size: 10px; }
+  .board .tile .sym { font-family: var(--mono); font-size: 23px; font-weight: 700; line-height: 1; }
+  .board .tile .name { font-size: 9.5px; line-height: 1.15; font-weight: 500; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .board .series { grid-column: 1 / 3; grid-row: 7; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-right: 8px; text-align: right; }
+  .board .series .n { font-family: var(--mono); font-size: 12px; color: #6FD3E8; }
+  .board .series .t { font-size: 12px; color: var(--e-dim); line-height: 1.3; }
+  .board .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .board .chip { min-height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--e-line); background: transparent; color: var(--e-fg); font: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .board .chip.all { padding: 0 14px; }
+  .board .chip.all[aria-pressed="true"] { background: var(--e-fg); color: var(--e-bg); }
+  .board .swatch { width: 12px; height: 12px; border-radius: 3px; }
+  .board .note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--e-dim); }
+  .board .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .board .seg { display: flex; gap: 8px; }
+  .board .chip.view[aria-pressed="true"] { background: var(--e-fg); color: var(--e-bg); border-color: var(--e-fg); }
+  .board .time { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 300px; }
+  .board .time input { flex: 1; accent-color: #F2A93B; min-height: 40px; cursor: pointer; }
+  .board .time .yr { font-family: var(--mono); font-size: 22px; font-weight: 700; min-width: 4ch; text-align: right; }
+  .board .time .ends { font-family: var(--mono); font-size: 11px; color: var(--e-dim); }
+  .board .play { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 14px; }
+  .board .tile { position: relative; overflow: hidden; }
+  .board .tile > span:not(.core) { position: relative; }
+  .board .core { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; width: 0; transform: translate(-50%, -50%); border-radius: 3px; pointer-events: none; transition: width 0.35s ease; }
+  .board .info .users { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .board .info .users a { color: var(--e-dim); }
+  .board .note a { color: var(--e-fg); }
+  .board .keyline { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; white-space: nowrap; }
+  .board .keyline i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; border: 1.5px solid var(--e-fg); }
+  .board .keyline i.act { background: #ECE9E059; } .board .keyline i.reg { border-style: dotted; background: #ECE9E024; }
+  @media (prefers-reduced-motion: reduce) { .board .tile, .board .big, .board .core { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page wide">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">ELEMENTS</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <section>
+      <h1 class="title">The Periodic Table of Social Media</h1>
+      <p class="lede">Element number is launch order. Dashed tiles have decayed: the service shut down. The federated series sits below, like the lanthanides.</p>
+    </section>
+
+    <section class="board" aria-label="The table">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="View">
+          <button class="chip view" id="vTable" aria-pressed="true">Table</button>
+          <button class="chip view" id="vSize" aria-pressed="false">Size</button>
+        </div>
+        <div class="time">
+          <button class="chip play" id="play" aria-label="Play timeline">&#9654;</button>
+          <span class="ends" id="y0"></span>
+          <input type="range" id="year" aria-label="Year">
+          <span class="ends" id="y1"></span>
+          <output class="yr" id="yr" for="year"></output>
+        </div>
+      </div>
+
+      <div class="scroll">
+        <div class="grid" id="grid">
+          <div class="panel" aria-live="polite">
+            <div class="big" id="big">
+              <div class="z"><span id="bz"></span><span id="by"></span></div>
+              <div class="sym" id="bs"></div>
+              <div class="name" id="bn"></div>
+            </div>
+            <div class="info">
+              <h2 id="dt"></h2>
+              <p class="cat" id="dc"></p>
+              <p class="status" id="ds"></p>
+              <p class="users" id="du"></p>
+            </div>
+          </div>
+          <div class="series"><span class="n">55&#8211;69</span><span class="t">Federated series</span></div>
+        </div>
+      </div>
+
+      <div class="legend" id="legend">
+        <button class="chip all" id="all" aria-pressed="true">All</button>
+      </div>
+
+      <p class="note" id="sizekey" hidden><span class="keyline"><i class="act"></i>active users</span><span class="keyline"><i class="reg"></i>registered accounts</span>Square area grows with the square root of users: 100 times the users makes a square 10 times the area, so billion-user services and thousand-user servers fit on one table. Each element shows its most recent figure up to the chosen year; metrics differ between services, so compare with care. Elements without a published figure show no square.</p>
+
+      <p class="note">Symbols are original abbreviations (one or two letters), not the services&#8217; logos or trademarks. Launch and shutdown years are approximate. User figures, with metric, date and source for each: <a href="data/milestones.csv">milestones.csv</a> and <a href="data/elements.csv">elements.csv</a>.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/support/">support</a> · <a href="/privacy/">privacy</a> · no cookies · no tracking</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(() => {
+  const C = {
+    'Messaging': '#7FB8F0', 'Social network': '#F08A7F', 'Microblog': '#C59BF0', 'Photo': '#F2C14E',
+    'Video & live': '#E86A8E', 'Audio': '#7FD1B9', 'Publishing': '#B8D97A', 'Forum & link': '#E3A56B',
+    'Work & code': '#9FB0C4', 'Creative & niche': '#E0D9A0', 'Federated': '#6FD3E8'
+  };
+  const main = [
+    ['Us','Usenet',1980,'Forum & link'],['Ir','IRC',1988,'Messaging'],['Iq','ICQ',1996,'Messaging',2024],
+    ['Sx','Six Degrees',1997,'Social network',2001],['Am','AIM',1997,'Messaging',2017],['Mn','MSN Messenger',1999,'Messaging',2013],
+    ['Lj','LiveJournal',1999,'Publishing'],['Bl','Blogger',1999,'Publishing'],['Da','DeviantArt',2000,'Creative & niche'],
+    ['Fr','Friendster',2002,'Social network',2015],['Lf','Last.fm',2002,'Audio'],['Li','LinkedIn',2003,'Work & code'],
+    ['Ms','Myspace',2003,'Social network'],['Wp','WordPress',2003,'Publishing'],['Sk','Skype',2003,'Messaging',2025],
+    ['St','Steam',2003,'Creative & niche'],['Fb','Facebook',2004,'Social network'],['Fl','Flickr',2004,'Photo'],
+    ['Ok','Orkut',2004,'Social network',2014],['Dg','Digg',2004,'Forum & link'],['Vm','Vimeo',2004,'Video & live'],
+    ['Yt','YouTube',2005,'Video & live'],['Rd','Reddit',2005,'Forum & link'],['Be','Behance',2005,'Creative & niche'],
+    ['X','X (Twitter)',2006,'Microblog'],['Tb','Tumblr',2007,'Publishing'],['Sn','SoundCloud',2007,'Audio'],
+    ['Hn','Hacker News',2007,'Work & code'],['Gr','Goodreads',2007,'Creative & niche'],['Gh','GitHub',2008,'Work & code'],
+    ['So','Stack Overflow',2008,'Work & code'],['Sp','Spotify',2008,'Audio'],['Wa','WhatsApp',2009,'Messaging'],
+    ['Qu','Quora',2009,'Forum & link'],['Dr','Dribbble',2009,'Creative & niche'],['Sv','Strava',2009,'Creative & niche'],
+    ['Ig','Instagram',2010,'Photo'],['Pn','Pinterest',2010,'Photo'],['Sc','Snapchat',2011,'Social network'],
+    ['Tv','Twitch',2011,'Video & live'],['Gp','Google+',2011,'Social network',2019],['Wc','WeChat',2011,'Messaging'],
+    ['Lb','Letterboxd',2011,'Creative & niche'],['Mm','Medium',2012,'Publishing'],['Vn','Vine',2013,'Video & live',2017],
+    ['Tg','Telegram',2013,'Messaging'],['Pt','Patreon',2013,'Creative & niche'],['Sg','Signal',2014,'Messaging'],
+    ['Dc','Discord',2015,'Messaging'],['Tk','TikTok',2016,'Video & live'],['Ss','Substack',2017,'Publishing'],
+    ['Br','BeReal',2020,'Photo'],['Th','Threads',2023,'Microblog'],['Bs','Bluesky',2023,'Microblog']
+  ];
+  const fed = [
+    ['Fi','Friendica',2010],['Di','diaspora*',2010],['Mk','Misskey',2014],['Hz','Hubzilla',2015],['Md','Mastodon',2016],
+    ['Pl','Pleroma',2016],['Pe','PeerTube',2018],['Pf','Pixelfed',2018],['Fw','Funkwhale',2018],['Wf','WriteFreely',2018],
+    ['Le','Lemmy',2019],['Mz','Mobilizon',2020],['Bw','BookWyrm',2020],['Gs','GoToSocial',2021],['Ak','Akkoma',2022]
+  ].map((e) => [e[0], e[1], e[2], 'Federated']);
+
+  const pos = (z) => {
+    if (z === 1) return [1, 1];
+    if (z === 2) return [18, 1];
+    if (z <= 18) { const r = z <= 10 ? 2 : 3; const i = z - (r === 2 ? 3 : 11); return [i < 2 ? i + 1 : i + 11, r]; }
+    if (z <= 36) return [z - 18, 4];
+    return [z - 36, 5];
+  };
+  const all = main.map((e, i) => ({ e, z: i + 1, cr: pos(i + 1) }))
+    .concat(fed.map((e, i) => ({ e, z: 55 + i, cr: [3 + i, 7] })));
+  const decayed = all.filter((x) => x.e[4]).length;
+  const thisYear = new Date().getFullYear();
+  const firstYear = Math.min(...all.map((x) => x.e[2]));
+  const state = { hover: null, pinned: null, cat: null, year: thisYear, view: 'table' };
+
+  // User figures: data/milestones.csv (symbol,date,users,metric,confidence,source,note)
+  const series = {};
+  const ACTIVE = { MAU: 5, DAU: 4, DAUq: 4, concurrent: 3, users: 2, monthly_visitors: 2, paying: 1, registered: 0 };
+  const LABEL = { MAU: 'monthly active', DAU: 'daily active', DAUq: 'daily active uniques', concurrent: 'online at once',
+    users: 'users', monthly_visitors: 'monthly visitors', paying: 'paying subscribers', registered: 'registered accounts' };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const parseCSV = (text) => {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  };
+  // Undated figures count as current.
+  const when = (d) => d ? Number(d.slice(0, 4)) + (d.length >= 7 ? (Number(d.slice(5, 7)) - 1) / 12 : 0) : thisYear;
+  const fmtDate = (d) => !d ? 'undated' : d.length >= 7 ? MONTHS[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4) : d;
+  const fmtN = (n) => n >= 1e9 ? +(n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+  // Most recent figure up to the end of the chosen year; on the same date an active metric beats registered.
+  const figure = (sym, year) => {
+    let best = null;
+    for (const m of series[sym] || []) {
+      if (m.t >= year + 1) continue;
+      if (!best || m.t > best.t || (m.t === best.t && ACTIVE[m.metric] > ACTIVE[best.metric])) best = m;
+    }
+    return best;
+  };
+  // Area grows with the square root of users (side with the fourth root): 100x the users, 10x the area.
+  const MAX_USERS = 3.1e9;
+  const side = (n) => Math.max(0.06, Math.min(1, Math.pow(n / MAX_USERS, 0.25)));
+  let dataState = 'loading';
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const grid = document.getElementById('grid');
+  const tiles = all.map(({ e, z, cr }) => {
+    const [sym, name, year, c, end] = e;
+    const b = el('button', 'tile');
+    b.style.gridColumn = cr[0]; b.style.gridRow = cr[1];
+    b.setAttribute('aria-label', name + ', element ' + z + ', ' + c + ', launched ' + year + (end ? ', shut down ' + end : ''));
+    const top = el('span', 'z'); top.append(el('span', '', z), el('span', '', end ? '†' : ''));
+    const s = el('span', 'sym', sym); s.style.color = C[c];
+    const core = el('span', 'core'); core.setAttribute('aria-hidden', 'true');
+    b.append(core, top, s, el('span', 'name', name));
+    b.addEventListener('mouseenter', () => set({ hover: z }));
+    b.addEventListener('focus', () => set({ hover: z }));
+    b.addEventListener('mouseleave', () => set({ hover: null }));
+    b.addEventListener('blur', () => set({ hover: null }));
+    b.addEventListener('click', () => set({ pinned: state.pinned === z ? null : z }));
+    grid.append(b);
+    return { b, z, c, end, year, sym, core };
+  });
+
+  const legend = document.getElementById('legend');
+  const allBtn = document.getElementById('all');
+  allBtn.addEventListener('click', () => set({ cat: null }));
+  const chips = Object.keys(C).map((name) => {
+    const b = el('button', 'chip');
+    const sw = el('span', 'swatch'); sw.style.background = C[name]; sw.setAttribute('aria-hidden', 'true');
+    b.append(sw, name);
+    b.addEventListener('click', () => set({ cat: state.cat === name ? null : name }));
+    legend.append(b);
+    return { b, name };
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const slider = $('year'), playBtn = $('play');
+  slider.min = firstYear; slider.max = thisYear; slider.value = thisYear;
+  $('y0').textContent = firstYear; $('y1').textContent = thisYear;
+  slider.addEventListener('input', () => { stop(); set({ year: Number(slider.value) }); });
+  $('vTable').addEventListener('click', () => set({ view: 'table' }));
+  $('vSize').addEventListener('click', () => set({ view: 'size' }));
+  let timer = null;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label', 'Play timeline'); }
+  playBtn.addEventListener('click', () => {
+    if (timer) return stop();
+    if (state.year >= thisYear) set({ year: firstYear });
+    playBtn.innerHTML = '&#10074;&#10074;'; playBtn.setAttribute('aria-label', 'Pause timeline');
+    timer = setInterval(() => { if (state.year >= thisYear) return stop(); set({ year: state.year + 1 }); }, 380);
+  });
+
+  const usersLine = (sym, Y, launched) => {
+    const p = $('du'); p.textContent = '';
+    if (!launched) return;
+    if (dataState !== 'ready') { p.textContent = dataState === 'loading' ? 'Loading user figures…' : 'User figures could not be loaded here.'; return; }
+    const m = figure(sym, Y);
+    if (!m) { p.textContent = 'No published user figure' + (Y < thisYear ? ' by ' + Y + '.' : '.'); return; }
+    const tag = m.conf === 'C' ? ' (estimate)' : m.conf === 'D' ? ' (unverified)' : '';
+    p.append(fmtN(m.n) + ' ' + LABEL[m.metric] + tag + ' · ' + fmtDate(m.date) + ' · ');
+    const a = el('a', '', 'source'); a.href = m.source; a.target = '_blank'; a.rel = 'noopener';
+    p.append(a);
+  };
+
+  function render() {
+    const { hover, pinned, cat, year: Y, view } = state;
+    const size = view === 'size' && dataState === 'ready';
+    const focusZ = hover ?? pinned;
+    let alive = 0, gone = 0, biggest = null;
+    for (const t of tiles) {
+      const color = C[t.c], on = focusZ === t.z, dim = cat && cat !== t.c;
+      const launched = t.year <= Y, dead = !!t.end && t.end <= Y;
+      if (launched) dead ? gone++ : alive++;
+      const m = size && launched ? figure(t.sym, Y) : null;
+      if (m && !dead && (!biggest || m.n > biggest.m.n)) biggest = { t, m };
+      if (!launched) {
+        t.b.style.background = 'transparent';
+        t.b.style.border = (on ? '2px ' : '1px ') + 'dashed #4A4B44';
+        t.b.style.opacity = on ? 0.5 : (dim ? 0.05 : 0.14);
+      } else {
+        t.b.style.background = color + (size ? (on ? '1C' : '0A') : (on ? '38' : '1C'));
+        t.b.style.border = on ? '2px solid ' + color : '1px ' + (dead ? 'dashed ' : 'solid ') + color + (size ? '40' : '66');
+        t.b.style.opacity = dim ? 0.22 : (dead ? 0.75 : 1);
+      }
+      t.b.style.transform = 'scale(' + (on ? 1.06 : 1) + ')';
+      t.b.setAttribute('aria-pressed', pinned === t.z ? 'true' : 'false');
+      if (m) {
+        const reg = m.metric === 'registered';
+        t.core.style.width = (side(m.n) * 94).toFixed(1) + '%';
+        t.core.style.background = color + (reg ? '24' : '59');
+        t.core.style.border = '1.5px ' + (reg ? 'dotted ' : 'solid ') + color;
+      } else {
+        t.core.style.width = '0';
+        t.core.style.border = '0';
+      }
+    }
+    const f = focusZ ? all.find((x) => x.z === focusZ) : null;
+    const now = Y === thisYear;
+    let d;
+    if (f) {
+      const [sym, name, year, c, end] = f.e;
+      const launched = year <= Y, dead = !!end && end <= Y;
+      const status = !launched ? 'Not launched yet in ' + Y + '. Arrives in ' + year + '.'
+        : dead ? 'Decayed in ' + end + ', after ' + (end - year) + ' years. Launched ' + year + '.'
+        : now ? (end ? '' : 'Stable. ') + 'Launched ' + year + ', still active ' + (thisYear - year) + ' years on.'
+        : 'Active in ' + Y + ', ' + (Y - year) + (Y - year === 1 ? ' year' : ' years') + ' after launch.' + (end ? ' Decays in ' + end + '.' : '');
+      d = { z: f.z, sym, name, year, title: name, cat: c, color: C[c], bg: launched ? C[c] + '26' : 'transparent',
+        border: (dead || !launched ? '2px dashed ' : '2px solid ') + (launched ? C[c] : '#4A4B44'), status };
+      $('du').hidden = false; usersLine(sym, Y, launched);
+    } else {
+      d = { z: all.length, sym: 'Sm', name: 'Social media', year: now ? '' : Y,
+        title: now ? all.length + ' elements, ' + decayed + ' decayed' : 'In ' + Y + ': ' + alive + ' active, ' + gone + ' decayed',
+        cat: 'Hover, focus or click an element', color: '#ECE9E0', bg: '#ECE9E014', border: '2px solid #4A4B44',
+        status: now ? '54 main-group services in launch order, from Usenet to Bluesky, plus the federated series. Drag the year to watch them arrive and decay.'
+                    : alive + gone + ' of ' + all.length + ' elements have launched. Click a category below to isolate it.' };
+      const p = $('du'); p.textContent = '';
+      if (size && biggest) p.textContent = 'Largest in ' + Y + ': ' + biggest.t.b.querySelector('.name').textContent + ', ' + fmtN(biggest.m.n) + ' ' + LABEL[biggest.m.metric];
+      else if (view === 'size' && dataState === 'failed') p.textContent = 'User figures could not be loaded here.';
+    }
+    const big = $('big'); big.style.background = d.bg; big.style.border = d.border;
+    $('bz').textContent = d.z; $('by').textContent = d.year; $('bs').textContent = d.sym; $('bs').style.color = d.color;
+    $('bn').textContent = d.name; $('dt').textContent = d.title; $('dc').textContent = d.cat; $('dc').style.color = d.color; $('ds').textContent = d.status;
+    slider.value = Y; $('yr').textContent = Y;
+    $('vTable').setAttribute('aria-pressed', view === 'table' ? 'true' : 'false');
+    $('vSize').setAttribute('aria-pressed', view === 'size' ? 'true' : 'false');
+    $('sizekey').hidden = view !== 'size';
+    allBtn.setAttribute('aria-pressed', cat ? 'false' : 'true');
+    for (const g of chips) {
+      const sel = cat === g.name;
+      g.b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      g.b.style.borderColor = sel ? C[g.name] : '#4A4B44';
+      g.b.style.background = sel ? C[g.name] + '26' : 'transparent';
+    }
+  }
+  function set(p) { Object.assign(state, p); render(); }
+  render();
+
+  fetch('data/milestones.csv')
+    .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+    .then((text) => {
+      const [head, ...rows] = parseCSV(text.trim());
+      const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+      for (const r of rows) {
+        const sym = r[ix.symbol], n = Number(r[ix.users]);
+        if (!sym || !(n > 0)) continue;
+        (series[sym] ||= []).push({ date: r[ix.date], t: when(r[ix.date]), n, metric: r[ix.metric], conf: r[ix.confidence], source: r[ix.source] });
+      }
+      dataState = 'ready'; render();
+    })
+    .catch(() => { dataState = 'failed'; render(); });
+})();
+</script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

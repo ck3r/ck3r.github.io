@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sidenav mockups — ck3r</title>
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="page">
+  <main class="doc">
+    <section>
+      <h1 class="title">Side&shy;nav</h1>
+      <p class="lede">Throwaway mockups of a vertical nav (and the bar, restyled to match) for ck3r.dev, beside a copy of the home page. Same items, same hierarchy as the bar.</p>
+      <p class="stamp">drafts · not the site · nothing here ships</p>
+    </section>
+    <section>
+      <h2 class="section-head"><span>Mockups</span><span>open one</span></h2>
+      <ol class="index">
+        <li>
+          <a class="row" href="folders.html">
+            <span class="num">01</span>
+            <span class="name">folder levels</span>
+            <span class="meta">tree</span>
+            <span class="desc">A left column like a terminal's <code>tree</code>: ck3r.dev ⌄, then INDEX with its # sections, APPS as a folder, the rest, and .. to go up. On a phone it folds back into today's bar and the tree drops from INDEX ⌄.</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="rain.html">
+            <span class="num">02</span>
+            <span class="name">rain</span>
+            <span class="meta">vertical trail</span>
+            <span class="desc">The trail falls, one letter a line: ck3r.dev / INDEX (its siblings in parallel columns) / # and the sections. APPS ⌄ hangs its pages under itself. On a phone it keeps only the trail as a 40px rail; ⌄ opens the rest.</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="topnav.html">
+            <span class="num">03</span>
+            <span class="name">the bar, restyled</span>
+            <span class="meta">top nav</span>
+            <span class="desc">Today's bar with rain's refinements: CK3R.DEV, › before each name so it never moves, the link underline for where you are, icons in the menu (the active one bolder), a line beside the active item down through APPS, the menu hanging from the bar's line, and rain's tick ladder laid down as a ruler standing on that line.</span>
+          </a>
+        </li>
+      </ol>
+      <p class="stamp" style="margin-top:18px">rain: the # crumb opens the sections; a tick ladder in the rail's free space shows where you are on the page</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

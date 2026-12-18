@@ -1,0 +1,69 @@
+Us Usenet 1391325595
+Ir IRC 1387793801
+Iq ICQ 1388530493
+Sx SixDegrees.com 1383613933
+Am AIM (software) 1389577291
+Mn MSN Messenger 1391564802
+Lj LiveJournal 1386304652
+Bl Blogger (service) 1386169710
+Da DeviantArt 1390624130
+Fr Friendster 1390191301
+Lf Last.fm 1388534957
+Li LinkedIn 1391408629
+Ms Myspace 1391628487
+Wp WordPress.com 1391460265
+Sk Skype 1390528039
+St Steam (service) 1391166009
+Fb Facebook 1391267421
+Fl Flickr 1386460204
+Ok Orkut 1385909735
+Dg Digg 1388340514
+Vm Vimeo 1390806374
+Yt YouTube 1391160569
+Rd Reddit 1391381553
+Be Behance 1386367028
+X X (social network) 1391276988
+Tb Tumblr 1390380916
+Sn SoundCloud 1388217900
+Hn Hacker News 1383981691
+Gr Goodreads 1389480290
+Gh GitHub 1390264630
+So Stack Overflow 1388976817
+Sp Spotify 1391590065
+Wa WhatsApp 1391509253
+Qu Quora 1391134414
+Dr Dribbble 1381830874
+Sv Strava 1388626992
+Ig Instagram 1390877183
+Pn Pinterest 1391084169
+Sc Snapchat 1389467784
+Tv Twitch (service) 1391160520
+Gp Google+ 1390076275
+Wc WeChat 1391681014
+Lb Letterboxd 1391696208
+Mm Medium (website) 1389957455
+Vn Vine (service) 1391009906
+Tg Telegram (software) 1391558687
+Pt Patreon 1384562851
+Sg Signal (software) 1390167870
+Dc Discord 1390226339
+Tk TikTok 1391641451
+Ss Substack 1390436946
+Br BeReal 1390073567
+Th Threads (social network) 1391403298
+Bs Bluesky 1389547379
+Fi Friendica 1388570310
+Di Diaspora (social network) 1388566536
+Mk Misskey 1388598793
+Hz Hubzilla None
+Md Mastodon (social network) 1391205187
+Pl Pleroma 1388348328
+Pe PeerTube 1389384946
+Pf Pixelfed 1388592464
+Fw Funkwhale None
+Wf WriteFreely None
+Le Lemmy (social network) 1388597616
+Mz Mobilizon 1388597642
+Bw BookWyrm None
+Gs GoToSocial None
+Ak Pleroma (software) 1388592113

@@ -37,15 +37,26 @@
     return;
   }
 
-  const decoded = decodeURIComponent(raw);
+  // Everything from the URL is untrusted: escape it before it touches the page.
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+
+  let decoded;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    out.innerHTML = `<span class="error">Malformed URI.</span>`;
+    return;
+  }
 
   if (!decoded.startsWith("web+ckr:")) {
     out.innerHTML = `<span class="error">Invalid scheme.</span>`;
     return;
   }
 
-  // Strip scheme
-  const payload = decoded.slice("web+ckr:".length);
+  // Strip scheme, and the "//" that web+ckr://... links carry
+  const payload = decoded.slice("web+ckr:".length).replace(/^\/+/, "");
 
   // Split payload
   const [head, query] = payload.split("?");
@@ -56,13 +67,13 @@
 
   // Debug output (intentional)
   out.innerHTML = `
-    <div class="muted">raw</div>${decoded}<br><br>
+    <div class="muted">raw</div>${esc(decoded)}<br><br>
 
-    <div class="muted">command</div>${command || "(none)"}<br>
-    <div class="muted">mode</div>${mode || "(default)"}<br>
-    <div class="muted">query</div>${query || "(none)"}<br><br>
+    <div class="muted">command</div>${esc(command || "(none)")}<br>
+    <div class="muted">mode</div>${esc(mode || "(default)")}<br>
+    <div class="muted">query</div>${esc(query || "(none)")}<br><br>
 
-    <div class="muted">stored stage</div>${currentStage}<br><br>
+    <div class="muted">stored stage</div>${esc(currentStage)}<br><br>
   `;
 
   // --- Routing / stages ---

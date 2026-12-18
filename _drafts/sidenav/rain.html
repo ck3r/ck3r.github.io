@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mockup 2 · rain — ck3r</title>
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+  /* ---------- approach 2: the trail falls, siblings side by side ----------
+     Every name is real text in a real link or button, turned with
+     writing-mode + text-orientation: upright. A screen reader reads
+     "INDEX", not five letters. */
+  /* a rail of the trail alone, as narrow as one column. Opening a crumb
+     widens its row only: the rail's edge steps out around that row and
+     back, so the row is the rail grown sideways, not a box on top of it.
+     The crumbs under it move down; the rail scrolls once it runs out. */
+  body { display: block; padding-left: var(--rail, 40px); }
+  .side {
+    position: fixed; left: 0; top: 0; bottom: 0; height: auto;
+    width: var(--rail, auto);
+    align-items: flex-start;
+    padding: 16px 8px 14px;
+    border-right: 0;
+    /* the rail and its edge, painted on, so the element can be wider than the rail */
+    background: linear-gradient(to left, var(--wire) 1px, var(--bg) 1px) no-repeat 0 0 / var(--rail, 40px) 100%;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  }
+  .side::-webkit-scrollbar { display: none; }
+  /* open: as wide as the open row, see-through past the rail */
+  .side[data-open] { width: auto; pointer-events: none; }
+  .side[data-open] > * { pointer-events: auto; }
+
+  .crow { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+  .crow.open {
+    z-index: 2;
+    width: max-content;
+    min-width: var(--rail, 40px);
+    margin: -6px 0 0 -8px;              /* out to the rail's left edge */
+    padding: 6px 14px 6px 8px;
+    background: var(--bg);              /* the rail's own ground, over its edge line */
+  }
+  .crow.open::before {                  /* the rail's edge, stepping out and back */
+    content: ""; position: absolute; z-index: -1;
+    top: 0; right: 0; bottom: 0; left: calc(var(--rail, 40px) - 1px);
+    border: 1px solid var(--wire); border-left: 0;
+    box-shadow: 4px 4px 0 var(--ink), 0 4px 0 var(--ink);   /* the top nav menu's hard shadow, its foot run back to the rail */
+  }
+  #band-apps { flex-direction: column; }
+  #band-secs { flex-direction: row; gap: 3px; }
+  .side:not([data-open="pages"]) #top > li:not(.on),
+  .side:not([data-open="pages"]) #top > .gap,
+  .side:not([data-open="secs"]) #secs-all { display: none; }
+
+  /* ---------- an open row ----------
+     Its names move out past the rail's edge, all of them; in the rail's own
+     column stay only the ‹ that closes it, at the top, and a dotted line down
+     the left: this is the open one. Each column: icon on top, name, and its
+     context mark (⌄ opens below, ↗ leaves the site) at the foot. Where you
+     are is bold; the way you've come (where you are, or the folder you've
+     opened) has a dotted line beside its column, the open row's full height. */
+  .crow.open #top, .crow.open #secs-all { margin-left: calc(var(--rail, 40px) - 4px); align-items: stretch; }
+  .crow.open .lvl > li > .col { flex: 1; }
+  .crow.open .col .chev, .crow.open .col .peek { margin-inline-start: auto; }   /* (inline runs down here) */
+  .crow.open .more, .crow.open .sec-btn {      /* the ‹, top of the rail's column */
+    position: absolute; left: 8px; top: 6px; padding: 4px 3px;
+  }
+  .crow.open .sec-btn .now { display: none; }
+
+  /* the sections row: the # stays put, with a plain title beside it, and the
+     ‹ under it; the sections sit beside the ‹, as words alone */
+  .row-title { display: none; }
+  #band-secs.open .row-title {
+    display: block; position: absolute; top: 9px; left: calc(var(--rail, 40px) + 2px);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.08em; white-space: nowrap;
+    text-decoration: underline 1px; text-underline-offset: 3px;
+  }
+  #band-secs.open #secs-all { margin-top: 26px; }
+  #secs-all .col .ico { display: none; }
+  #band-secs.open { min-height: 0; }
+  .crow.open .col[aria-current] .name { text-decoration: none; }
+  /* closed, where you are and its › are one button that opens the row; open,
+     the button is only the ‹ and the page itself is a link in the row */
+  .side:not([data-open="pages"]) #top li.on > a { display: none; }
+  .more .name { text-decoration: underline 1px; text-underline-offset: 3px; text-underline-position: left; }   /* the site's link underline */
+  #row-pages.open .more .name, #row-pages.open .more .ico { display: none; }
+  /* a folder in an open row opens the same way, one level in: a divider
+     under the folder, then its own ‹ in the folder's column and its pages
+     beside it. Open, a folder's ⌄ goes: its ‹ in the new line does that job. */
+  .nest { display: flex; align-items: stretch; gap: 3px; }
+  .nest .lvl { align-items: stretch; }
+  .nest-close { align-self: flex-start; }
+  .crow.open .col.folder[aria-expanded="true"] { font-weight: 700; }
+  .col.folder[aria-expanded="true"] .chev { display: none; }
+
+  /* the active item: dots beside it, as tall as it is. With a folder open,
+     they stay beside the folder and run down through what it opened. */
+  .path { display: none; }
+  .crow.open .path:not([hidden]) {
+    display: block; position: absolute;
+    border-left: 1px solid var(--ink); pointer-events: none;   /* the link underline, drawn long */
+  }
+
+  /* the crumbs beneath an open row step back */
+  .crow.open ~ * { opacity: 0.35; }
+  .crow.open ~ *:hover { opacity: 1; }
+
+  /* ---------- the position ladder, pinned to the middle of the screen ----------
+     It never moves, and stays while a row is open, drawn over it; the crumbs
+     above it shorten to stay clear of it. */
+  .ladder {
+    position: fixed; z-index: 3; left: 5px; top: 50%; transform: translateY(-50%);
+    background: var(--bg); padding-block: 6px;   /* its own paper, over pushed-down crumbs */
+  }
+  /* phone: at the bottom of the rail, just above the switch */
+  @media (max-width: 719.98px) {
+    .ladder { top: auto; bottom: calc(var(--foot, 80px) + 28px); transform: none; }
+  }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .ticks a {
+    display: flex; align-items: center;
+    height: 11px; padding: 0 3px;
+    color: var(--muted); text-decoration: none;
+  }
+  .ticks a::after { content: ""; flex: none; width: 8px; height: 1.5px; background: currentColor; transition: width 0.15s; }
+  .ticks a:hover { color: var(--accent); }
+  .ticks a:hover::after { width: 12px; }
+  .ticks a[aria-current]::after { width: 16px; background: var(--ink); }
+  .side-foot .back { writing-mode: vertical-rl; }
+
+  .trail { display: flex; flex-direction: column; align-items: flex-start; }
+
+  .col {
+    writing-mode: vertical-lr;
+    text-orientation: upright;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 4px 3px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .col:hover { background: var(--ink); color: var(--bg); }
+  .col.home { color: var(--ink); font-weight: 700; letter-spacing: 0.1em; }
+  .col.home:hover { background: transparent; color: var(--accent); }
+  .col.lower { letter-spacing: 0.06em; }
+  .col .peek { opacity: 0.6; }
+  .col svg { flex: none; }
+  .chev { width: 0.5em; height: 0.75em; }  /* › closed, ‹ open */
+  [aria-expanded="true"] > .chev { transform: rotate(180deg); }
+  .chev.down { width: 0.7em; height: 0.5em; }   /* APPS opens downward: ⌄ */
+
+  /* where you are: ink, and a dotted line down its side */
+  .col[aria-current] { color: var(--ink); font-weight: 700; }
+  .col.more { color: var(--ink); font-weight: 700; }   /* where you are, as the row's opener */
+  .col.more:hover { color: var(--bg); }
+  /* the active item's icon, bolder: filled shapes get an outline, line icons a heavier line */
+  .col[aria-current] .ico :not([fill="none"]), .col.folder[aria-expanded="true"] .ico :not([fill="none"]) {
+    stroke: currentColor; stroke-width: 1px;
+  }
+  .col[aria-current] .ico [fill="none"], .col.folder[aria-expanded="true"] .ico [fill="none"] { stroke-width: 2.4px; }
+  .col[aria-current] .name { text-decoration: underline 1px; text-underline-offset: 3px; text-underline-position: left; }   /* the site's link underline */
+  .col[aria-current]:hover { color: var(--bg); }
+  .col[aria-expanded="true"] { color: var(--ink); }
+  .col[aria-expanded="true"]:hover { color: var(--bg); }
+
+  .lvl { display: flex; align-items: flex-start; gap: 3px; list-style: none; margin: 0; padding: 0; }
+  .lvl > li { display: flex; flex-direction: column; align-items: center; }
+  .lvl .gap { align-self: stretch; width: 1px; margin: 4px 6px; background: var(--wire); }
+
+  /* the / between levels, lying down: it slants like the bar's */
+  .slash { flex: none; width: 1.3em; height: 1px; margin: 14px 0 14px 2px; background: var(--muted); transform: rotate(-20deg); }
+
+  .band { display: flex; align-items: flex-start; gap: 3px; }
+  .band[hidden] { display: none; }
+  .hash { color: var(--accent); }
+
+  /* every place has an icon: the site's four bars, each page's own, the
+     section's #. Short of room, a crumb folds to its icon. */
+  .col .ico { display: none; flex: none; width: 13px; height: 13px; }
+  /* icons only when a crumb has folded to one, or in an open row */
+  .col.bare .ico, .crow.open .col .ico { display: block; }
+  .col.bare .name, .col.bare .now { display: none; }
+
+  /* phone: no section name; the ticks show where you are */
+  @media (max-width: 719.98px) { .sec-btn .now { display: none; } }
+  /* the section you're reading, falling under the # */
+  .col .now { color: var(--ink); letter-spacing: 0.06em; }
+  .col:hover .now { color: inherit; }
+  .col .now:empty { display: none; }
+
+  .more { padding-top: 2px; }
+
+  /* the switch stands up too */
+  .side .switch { writing-mode: vertical-lr; gap: 8px; }
+  .side .switch .track { width: 18px; height: 34px; }
+  .side .switch .track::after { transform: none; }
+  .side .switch[aria-checked="true"] .track::after { transform: translateY(16px); }
+  .side .switch .word { text-orientation: upright; width: auto; height: 3em; letter-spacing: 0.1em; }
+</style>
+</head>
+<body>
+
+<aside class="side" id="rain" aria-label="site">
+  <nav class="trail" aria-label="where you are, and the rest of the site">
+    <a href="/" class="col home" aria-label="ck3r.dev"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h1v12H3zM5 2h2v12H5zM8 2h1v12H8zM11 2h2v12h-2z" fill="currentColor"/></svg><span class="name">CK3R.DEV</span></a>
+
+    <span class="slash" aria-hidden="true"></span>
+
+    <div class="crow" id="row-pages">
+    <span class="path" aria-hidden="true"></span>
+    <ul class="lvl" id="top">
+      <li class="on">
+        <a href="/" class="col" aria-current="page" aria-label="INDEX"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v2H2zM6 3.5h8v1H6zM2 7h2v2H2zM6 7.5h8v1H6zM2 11h2v2H2zM6 11.5h8v1H6z" fill="currentColor"/></svg><span class="name">INDEX</span></a>
+        <button class="col more" type="button" aria-expanded="false" aria-controls="top" aria-label="INDEX: all pages" data-menu="pages">
+          <svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 1.5 6.2 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v2H2zM6 3.5h8v1H6zM2 7h2v2H2zM6 7.5h8v1H6zM2 11h2v2H2zM6 11.5h8v1H6z" fill="currentColor"/></svg><span class="name">INDEX</span>
+        </button>
+      </li>
+      <li>
+        <button class="col folder" type="button" aria-expanded="false" aria-controls="band-apps">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span class="name">APPS</span>
+          <svg class="chev down" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.8 6 6.2l4.5-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </li>
+      <li><a href="/#contact" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2 4 6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">CONTACT</span></a></li>
+      <li class="gap" role="separator"></li>
+      <li><a href="/support/" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">SUPPORT</span></a></li>
+      <li><a href="/privacy/" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v7H3z" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">PRIVACY</span></a></li>
+      <li class="gap" role="separator"></li>
+      <li><a href="https://github.com/ck3r/ck3r.github.io" rel="noopener" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">SOURCE</span><span class="peek" aria-hidden="true">↗</span></a></li>
+    </ul>
+    <!-- APPS' pages hang under it, inside the open row -->
+    <div class="band" id="band-apps" hidden role="group" aria-label="APPS">
+      <span class="slash" aria-hidden="true"></span>
+      <div class="nest">
+      <button class="col nest-close" type="button" aria-label="close APPS">
+        <svg class="chev" viewBox="0 0 8 12" aria-hidden="true" style="transform: rotate(180deg)"><path d="M2 1.5 6.2 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lvl">
+        <li><a href="/#index" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg><span class="name">ALL</span></a></li>
+        <li><a href="https://dot-da.sh/" rel="noopener" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="2" fill="currentColor"/><path d="M8 7h7v2H8z" fill="currentColor"/></svg><span class="name">DOT-DA.SH</span><span class="peek" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://wxr.fm/" rel="noopener" class="col"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8c2-4 3-4 5 0s3 4 5 0 3-4 4 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">WXR.FM</span><span class="peek" aria-hidden="true">↗</span></a></li>
+      </ul>
+      </div>
+    </div>
+    </div>
+
+    <span class="slash" aria-hidden="true"></span>
+
+    <!-- the next level down: this page's sections -->
+    <div class="crow band" id="band-secs">
+      <span class="path" aria-hidden="true"></span>
+      <button class="col sec-btn" type="button" aria-expanded="false" aria-controls="secs-all" aria-label="this page's sections" data-menu="secs">
+        <span class="hash">#</span><span class="now"></span>
+        <svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 1.5 6.2 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="row-title" aria-hidden="true">on page</span>
+      <ul class="lvl" id="secs-all">
+        <li data-sec="index"><a href="#index" class="col lower"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v2H2zM6 3.5h8v1H6zM2 7h2v2H2zM6 7.5h8v1H6zM2 11h2v2H2zM6 11.5h8v1H6z" fill="currentColor"/></svg><span class="name">index</span></a></li>
+        <li data-sec="contact"><a href="#contact" class="col lower"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2 4 6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="name">contact</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- where you are on the page: a tick for the top, then one a section; yours
+       is long. Centred in the rail's free space. Written by the script. -->
+  <nav class="ladder" aria-label="where you are on this page"><ol class="ticks"></ol></nav>
+
+  <div class="side-foot">
+    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+      <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+    </button>
+    <a class="back" href="index.html">← mockups</a>
+  </div>
+</aside>
+
+<div class="page">
+  <main style="display:contents">
+
+    <section aria-labelledby="title">
+      <h1 class="wordmark" id="title">CK3R.DEV</h1>
+      <p class="lede">Small tools for signals, codes, and the odd corners of the web.</p>
+    </section>
+
+    <section id="index" aria-labelledby="index-h">
+      <h2 class="section-head" id="index-h" data-topic="index"><span>Index</span><span>Apps &amp; tools</span></h2>
+      <ol class="index">
+        <li>
+          <a class="row" href="https://dot-da.sh/">
+            <span class="num">01</span>
+            <span class="name">dot-da.sh</span>
+            <span class="meta">web · offline ↗</span>
+            <span class="desc">A Morse code station: key it, type it, hear it, share it. With a full reference and a game for the sending hand. Free, no ads, no tracking.</span>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://wxr.fm/">
+            <span class="num">02</span>
+            <span class="name">wxr.fm</span>
+            <span class="meta">web ↗</span>
+            <span class="desc">Hackable, real-time weather signals for personal weather stations and mesh networks.</span>
+          </a>
+        </li>
+        <li>
+          <div class="row soon">
+            <span class="num">03</span>
+            <span class="name">vanitee</span>
+            <span class="meta">in progress</span>
+            <span class="desc">A vanity format engine. Coming soon.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 class="section-head" id="contact-h" data-topic="contact"><span>Contact</span><span>Say hi</span></h2>
+      <a class="email" href="mailto:h@ck3r.dev">h@ck3r.dev</a>
+      <ul class="links">
+        <li><a rel="me" href="https://github.com/ck3r">GitHub</a></li>
+        <li><a rel="me" href="https://x.com/ck3r_dev">X</a></li>
+        <li><a rel="me" href="https://www.instagram.com/ck3r_dev/">Instagram</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="barcode" data-barcode="h@ck3r.dev"><div class="human">h@ck3r.dev</div></div>
+    <div class="led-wrap">
+      <span class="label">Time here</span>
+      <span class="led" aria-label="Time on this page">00:00:00:00</span>
+    </div>
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/support/">support</a> · <a href="/privacy/">privacy</a> · no cookies · no tracking</span>
+    </div>
+  </footer>
+</div>
+
+<script src="../../assets/site.js" defer></script>
+<script src="mock.js"></script>
+<script>
+  const rain = document.getElementById("rain");
+  const lvl1 = document.getElementById("top");
+  const secs = document.getElementById("band-secs");
+
+  /* the next level hangs under the column it belongs to */
+  const hangUnder = (band, col) => {
+    band.style.marginLeft = "0px";
+    band.style.marginLeft = `${col.closest("li").offsetLeft - band.offsetLeft}px`;
+  };
+
+  const apps = document.querySelector(".col.folder");
+  const appsBand = document.getElementById("band-apps");
+  let openRow = null;
+
+  /* the dotted path: beside the open folder, else beside where you are */
+  const placePath = () => {
+    if (!openRow) return;
+    const at = openRow.querySelector('.col.folder[aria-expanded="true"]') || openRow.querySelector(".lvl .col[aria-current]");
+    const line = openRow.querySelector(".path");
+    line.hidden = !at;
+    if (!at) return;
+    const row = openRow.getBoundingClientRect();
+    /* an item's height: its icon to the end of its name (or its foot mark) */
+    const extent = (col) => {
+      const parts = [...col.children].filter((el) => el.getClientRects().length);
+      return { top: Math.min(...parts.map((el) => el.getBoundingClientRect().top)),
+               bottom: Math.max(...parts.map((el) => el.getBoundingClientRect().bottom)) };
+    };
+    const own = extent(at);
+    own.top = at.querySelector(".name").getBoundingClientRect().top;   /* the title only, not its icon */
+    let bottom = own.bottom;
+    if (at.matches(".folder") && !appsBand.hidden)          /* down through the opened menu */
+      for (const c of appsBand.querySelectorAll(".lvl .col")) bottom = Math.max(bottom, extent(c).bottom);
+    /* where the link underline would be: 3px off the letters, on their left */
+    line.style.left = `${at.querySelector(".name").getBoundingClientRect().left - row.left - 4}px`;
+    line.style.top = `${own.top - row.top}px`;
+    line.style.height = `${bottom - own.top}px`;
+  };
+
+  const setApps = (open) => {
+    apps.setAttribute("aria-expanded", String(open));
+    appsBand.hidden = !open;
+    if (open) hangUnder(appsBand, apps);
+    placePath();
+  };
+
+  /* the page leaves room for the closed rail only */
+  /* the crumbs stop short of the ladder: too long, and a crumb folds to
+     its icon, the section first, then the site, then the page. The full
+     names stay in the links' and button's labels. */
+  const ladder = document.querySelector(".ladder");
+  const trail = document.querySelector(".trail");
+  const foldable = [".sec-btn", ".col.home", ".more"].map((q) => document.querySelector(q));
+  const shorten = () => {
+    if (rain.dataset.open) return;
+    ladder.hidden = false;
+    for (const el of foldable) { el.classList.remove("bare"); el.removeAttribute("title"); }
+    const clear = () => trail.getBoundingClientRect().bottom + rain.scrollTop <= ladder.getBoundingClientRect().top - 14;
+    for (const el of foldable) {
+      if (clear()) break;
+      el.classList.add("bare");
+      el.title = el.getAttribute("aria-label");   /* folded: the name on hover */
+    }
+    ladder.hidden = !clear();   /* a screen too short even for that: no ladder */
+  };
+
+  const foot = document.querySelector(".side-foot");
+  const fitRail = () => {
+    document.body.style.setProperty("--foot", `${foot.offsetHeight + 14}px`);   /* + the rail's bottom padding */
+    shorten();
+    if (!rain.dataset.open) document.body.style.setProperty("--rail", `${rain.offsetWidth}px`);
+  };
+
+  /* one crumb's options at a time, like the bar's menu: INDEX › opens its
+     row to the other pages, # › its row to the other sections */
+  const toggles = [...document.querySelectorAll("[data-menu]")];
+  let opener = null;
+  const setMenu = (b) => {
+    if (opener) { opener.setAttribute("aria-expanded", "false"); opener.style.left = opener.style.top = ""; }
+    if (openRow) openRow.classList.remove("open");
+    opener = b;
+    openRow = null;
+    setApps(false);
+    if (b) {
+      openRow = b.closest(".crow");
+      /* the folder's chevron stays exactly where it was: › closed, ‹ open */
+      const pin = b.matches(".more") && b.querySelector(".chev").getBoundingClientRect();
+      b.style.left = b.style.top = "";
+      rain.dataset.open = b.dataset.menu;
+      b.setAttribute("aria-expanded", "true");
+      openRow.classList.add("open");
+      if (pin) {
+        const now = b.querySelector(".chev").getBoundingClientRect(), cs = getComputedStyle(b);
+        b.style.left = `${parseFloat(cs.left) + pin.left - now.left}px`;
+        b.style.top = `${parseFloat(cs.top) + pin.top - now.top}px`;
+      }
+      placePath();
+    } else { delete rain.dataset.open; fitRail(); }
+  };
+  for (const b of toggles) b.addEventListener("click", () => setMenu(opener === b ? null : b));
+  apps.addEventListener("click", () => setApps(apps.getAttribute("aria-expanded") !== "true"));
+  document.querySelector(".nest-close").addEventListener("click", () => { setApps(false); apps.focus(); });
+
+  document.addEventListener("pointerdown", (e) => { if (opener && !rain.contains(e.target)) setMenu(null); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && opener) { const b = opener; setMenu(null); b.focus(); } });
+  rain.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(null); });
+
+  /* the ladder: the top, then each section */
+  const ticks = document.querySelector(".ticks");
+  const tickFor = (id, name) => {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = id ? `#${id}` : "#";
+    a.title = name;
+    a.dataset.sec = id;
+    a.innerHTML = `<span class="visually-hidden">${name}</span>`;
+    li.append(a);
+    ticks.append(li);
+  };
+  tickFor("", "top");
+  for (const h of document.querySelectorAll("main section[id] > h2[data-topic]")) tickFor(h.parentElement.id, h.dataset.topic);
+
+  /* the # crumb follows the section you're reading */
+  const nowName = document.querySelector(".sec-btn .now");
+  followSections((now) => {
+    nowName.textContent = now ? now.name : "";
+    nowName.parentElement.setAttribute("aria-label", now ? `this page's sections: reading ${now.name}` : "this page's sections");
+    for (const a of ticks.querySelectorAll("a")) {
+      if (a.dataset.sec === (now ? now.id : "")) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+    for (const li of document.querySelectorAll("#secs-all li")) {
+      const a = li.querySelector("a"), on = !!now && li.dataset.sec === now.id;
+      if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    }
+    placePath();
+    fitRail();
+  });
+  addEventListener("resize", fitRail);
+  fitRail();
+</script>
+</body>
+</html>

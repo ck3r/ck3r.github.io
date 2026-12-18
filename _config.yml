@@ -1,0 +1,3 @@
+# GitHub Pages builds this site with Jekyll, which skips dot-folders unless told otherwise.
+include:
+  - .well-known

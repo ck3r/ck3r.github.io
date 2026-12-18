@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — ck3r</title>
+<meta name="description" content="Get help with ck3r's apps: dot-da.sh and wxr.fm. Write to h@ck3r.dev.">
+<link rel="canonical" href="https://ck3r.dev/support/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/support/">
+<meta property="og:title" content="Support — ck3r">
+<meta property="og:description" content="Get help with ck3r's apps. Write to h@ck3r.dev.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">SUPPORT</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <section>
+      <h1 class="title">Support</h1>
+      <p class="lede">Something broken, confusing, or missing? Write, and a person will read it.</p>
+      <a class="email" href="mailto:h@ck3r.dev?subject=Support">h@ck3r.dev</a>
+    </section>
+
+    <section id="write" aria-labelledby="write-h">
+      <h2 class="section-head" id="write-h" data-topic="what to send"><span>What to send</span><span>Helps a lot</span></h2>
+      <div class="prose">
+        <ol>
+          <li><strong>Which app</strong>, and where you use it: the website, the browser extension, or the phone app.</li>
+          <li><strong>Your device and browser</strong>, for example “Pixel 8, Chrome” or “Windows 11, Firefox”.</li>
+          <li><strong>What you did</strong>, what you expected, and what happened instead.</li>
+          <li>A screenshot, if it shows the problem.</li>
+        </ol>
+        <p>Never send a password. No app here will ever ask you for one.</p>
+      </div>
+    </section>
+
+    <section id="by-app" aria-labelledby="by-app-h">
+      <h2 class="section-head" id="by-app-h" data-topic="by app"><span>By app</span><span>Where to write</span></h2>
+      <ol class="index">
+        <li>
+          <div class="row">
+            <span class="num">01</span>
+            <a class="name" href="https://dot-da.sh/">dot-da.sh</a>
+            <span class="meta">Morse</span>
+            <span class="desc">Write to <a href="mailto:cq@dot-da.sh">cq@dot-da.sh</a>. To report a bug, use <em>report</em> in the station's settings: it fills in the version, device and recent errors for you, and shows them before anything is sent. The <a href="https://dot-da.sh/manual/">manual</a> answers most how-to questions.</span>
+          </div>
+        </li>
+        <li>
+          <div class="row">
+            <span class="num">02</span>
+            <a class="name" href="https://wxr.fm/">wxr.fm</a>
+            <span class="meta">Weather</span>
+            <span class="desc">Write to <a href="mailto:h@ck3r.dev?subject=wxr.fm">h@ck3r.dev</a>.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="security" aria-labelledby="security-h">
+      <h2 class="section-head" id="security-h" data-topic="security"><span>Security</span><span>Found a hole?</span></h2>
+      <div class="prose">
+        <p>If you've found a security problem in ck3r.dev or any of the apps, please write to <a href="mailto:h@ck3r.dev?subject=Security">h@ck3r.dev</a> with “Security” in the subject before telling anyone else, so it can be fixed first. Credit is yours if you want it.</p>
+        <p>The same details are in <a href="/.well-known/security.txt">security.txt</a>.</p>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 class="section-head" id="privacy-h" data-topic="privacy"><span>Privacy</span><span>Your data</span></h2>
+      <div class="prose">
+        <p>What the site and each app do with your data is on the <a href="/privacy/">privacy page</a>. In short: no accounts, no cookies, no tracking.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/privacy/">privacy</a> · <a href="mailto:h@ck3r.dev">h@ck3r.dev</a></span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>
