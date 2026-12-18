@@ -41,9 +41,26 @@ html, body {
 }
 
 a { color: inherit; }
-a:focus-visible, button:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* the first thing a keyboard reaches: hidden until focused */
+.skip {
+  position: absolute; z-index: 100; left: 8px; top: 8px;
+  padding: 8px 12px;
+  background: var(--ink); color: var(--bg);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  transform: translateY(-200%);
+}
+.skip:focus, .skip:focus-visible { transform: none; outline-color: var(--accent); }
+main:focus { outline: none; }
+
+/* page to page: a cross-fade where the browser can, nothing where motion is turned down */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
 }
 
 ::selection { background: var(--ink); color: var(--bg); }
@@ -185,6 +202,11 @@ html { overflow-x: clip; }
 .ticks a:hover { color: var(--accent); }
 .ticks a:hover::after { height: 0.75cap; }
 .ticks a[aria-current]::after { height: 1cap; background: var(--ink); }
+
+/* read time, beside the ticks (nav.js): only on a page that scrolls */
+.readtime { margin: 0 0 0 10px; align-self: center; font-family: var(--mono); font-size: 11px; line-height: 1; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+.readtime[hidden] { display: none; }
+.readtime .rt-short { display: none; }
 
 /* the menu: one, hung from the bar's line under whichever button opened it.
    A menu open, the bar draws its line. */
@@ -417,6 +439,7 @@ html[data-nav="rain"] main section[id] { scroll-margin-top: 24px; }
 .side .ticks a::after { width: 8px; height: 1.5px; transition: width 0.15s; }
 .side .ticks a:hover::after { width: 12px; height: 1.5px; }
 .side .ticks a[aria-current]::after { width: 16px; height: 1.5px; }
+.side .readtime { margin: 10px 0 0 3px; }
 
 /* ---------- rain: the trail falls, one letter a line ----------
    Every name is real text in a real link or button, turned with
@@ -501,6 +524,9 @@ html[data-nav="rain"] .rain-side { display: flex; }
 
 /* the ticks, pinned to the middle of the screen; on a phone, above the switch */
 .rain-side .ladder { position: fixed; z-index: 3; left: 5px; top: 50%; transform: translateY(-50%); background: var(--bg); padding-block: 6px; }
+.rain-side .readtime { margin: 8px 0 0 2px; writing-mode: vertical-lr; font-size: 10px; }
+.rain-side .readtime .rt-long { display: none; }
+.rain-side .readtime .rt-short { display: inline; }
 @media (max-width: 719.98px) {
   .rain-side .ladder { top: auto; bottom: calc(var(--foot, 80px) + 28px); transform: none; }
   .rain-side .sec-btn .now { display: none; }
@@ -1001,6 +1027,7 @@ a.row:hover .meta { color: inherit; }
 }
 
 .doc .lede { margin-bottom: 20px; }
+.lede-more { max-width: 52ch; margin: -6px 0 20px; font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; color: var(--muted); }
 
 .stamp {
   font-family: var(--mono);
@@ -1019,7 +1046,7 @@ a.row:hover .meta { color: inherit; }
 .prose li::marker { color: var(--muted); font-family: var(--mono); }
 .prose a, .row .desc a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover, .row .desc a:hover, .row a.name:hover { color: var(--accent); }
-.prose code {
+.prose :not(pre) > code {
   font-family: var(--mono);
   font-size: 0.88em;
   padding: 1px 5px;
@@ -1037,3 +1064,89 @@ a.row:hover .meta { color: inherit; }
 
 .row a.name { text-decoration: none; }
 .fine a { color: inherit; }
+
+/* ---------- code blocks (assets/code.js) ----------
+   Monospace and spacing, no syntax colours. Line numbers, highlighted
+   lines and diff marks are layout, drawn by CSS, so copying never picks
+   them up. With no script a block is a plain <pre class="code">. */
+pre.code, .code-box pre {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  tab-size: 2;
+  margin: 0;
+  overflow-x: auto;
+}
+pre.code { padding: 12px 14px; background: var(--paper); border: 1px solid var(--wire); margin: 0 0 18px; }
+.code-box { margin: 0 0 18px; border: 1px solid var(--wire); background: var(--paper); max-width: 100%; }
+.code-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 6px 5px 12px;
+  border-bottom: 1px solid var(--wire);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted);
+}
+.code-name { color: var(--ink); text-transform: none; }
+.code-lang { color: var(--muted); }
+.code-note { margin-left: auto; }
+.code-tools { display: flex; gap: 2px; }
+.code-note:empty + .code-tools { margin-left: auto; }
+.code-tools button, .code-more {
+  font: inherit; color: inherit; background: none; border: 1px solid transparent; padding: 2px 7px; cursor: pointer;
+}
+.code-tools button:hover, .code-more:hover { color: var(--accent); }
+.code-tools button[aria-pressed="true"] { color: var(--ink); border-color: var(--wire); }
+.code-box pre, .code-box pre.code { margin: 0; padding: 10px 0; border: 0; background: none; counter-reset: ln; }
+.code-box pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.code-box code, pre.code code { font: inherit; }
+.code-box code { display: block; min-width: max-content; }
+.code-box.wrap code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-box .ln { display: block; min-height: 1.6em; padding: 0 14px 0 0; border-left: 3px solid transparent; }
+.code-box .ln::before {
+  counter-increment: ln; content: counter(ln);
+  display: inline-block; width: 3.2ch; margin-right: 1.6ch; text-align: right;
+  color: var(--muted); opacity: 0.7; user-select: none;
+}
+.code-box.no-numbers .ln { padding-left: 12px; }
+.code-box.no-numbers .ln::before { content: none; }
+.code-box.wrap .ln { padding-left: 4.8ch; text-indent: -4.8ch; }
+.code-box.wrap.no-numbers .ln { padding-left: 12px; text-indent: 0; }
+.code-box .ln.hl { background: color-mix(in srgb, var(--accent) 12%, transparent); border-left-color: var(--accent); }
+.code-box .ln.add { background: color-mix(in srgb, #2e9b4f 13%, transparent); }
+.code-box .ln.del { background: color-mix(in srgb, #d23b2c 12%, transparent); }
+.code-box .prompt { color: var(--muted); user-select: none; }
+.code-box .ln.out { color: var(--muted); }
+.code-box.folded pre { max-height: calc(30 * 1.6em + 20px); overflow-y: hidden; mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+.code-more { display: block; width: 100%; padding: 6px 12px; text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border-top: 1px solid var(--wire); }
+
+kbd {
+  font-family: var(--mono); font-size: 0.82em;
+  padding: 1px 5px 2px;
+  border: 1px solid var(--wire); border-bottom-width: 2px; border-radius: 3px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+/* ---------- the status line in the footer (site.js) ---------- */
+.weight { font-variant-numeric: tabular-nums; }
+
+/* ---------- print: the words, not the furniture ---------- */
+@media print {
+  :root, html[data-theme] { --bg: #fff; --paper: #fff; --ink: #000; --muted: #444; --rule: #000; --wire: #999; }
+  html, body { background: #fff; color: #000; }
+  html[data-nav] body { display: block; padding: 0; }
+  .top, .side, .ladder, .skip, .anchor, .crumb-menu, .switch, .share-toggle, .nav-pick,
+  .led-wrap, .barcode, .code-tools, .code-more, .weight { display: none !important; }
+  .page { max-width: none; padding: 0; gap: 24px; min-height: 0; }
+  .prose { max-width: none; font-size: 11pt; }
+  a { text-decoration: underline; }
+  /* where a link goes, after it: not for links to this page's own parts */
+  main a[href^="http"]::after, main a[href^="/"]::after, main a[href^="mailto:"]::after {
+    content: " (" attr(href) ")"; font-size: 0.85em; color: #444; word-break: break-all;
+  }
+  main a[href^="/"]::after { content: " (ck3r.dev" attr(href) ")"; }
+  h1, h2, h3 { break-after: avoid; }
+  section, figure, pre, li { break-inside: avoid; }
+  .code-box.folded pre { max-height: none; mask-image: none; }
+  .code-box pre { overflow: visible; }
+  .code-box code { min-width: 0; white-space: pre-wrap; }
+}

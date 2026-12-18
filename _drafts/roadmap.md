@@ -1,6 +1,6 @@
 # ck3r.dev roadmap
 
-Brainstorm log. Nothing here is built yet. Lives in `_drafts/` because Jekyll
+Brainstorm log. Sections 1, 2 and 8 are built (2026-12-17); the rest is ideas. Lives in `_drafts/` because Jekyll
 doesn't publish `_` folders. A `roadmap.md` at the repo root would be served
 publicly, the same way `/README.md` is.
 
@@ -26,7 +26,13 @@ key has to be added there, and nothing may leave the device.
 
 ---
 
-## 1. TL;DR per page 💭
+## 1. TL;DR per page ✅
+
+**Shipped 2026-12-17.** The five approved ledes are on the pages, and
+`_tools/site_pages.py` copies each sitemap page's first `<main>` lede into
+`description` and `og:description` (`--check` warns on a missing lede, one over 155
+characters, or a missing meta tag). Elements' federated sentence is a `.lede-more`
+paragraph. `llms.txt` is still hand-written. Notes as they were:
 
 One or two sentences above the fold. The same text becomes the page description.
 
@@ -84,7 +90,15 @@ One or two sentences above the fold. The same text becomes the page description.
   crawling, so this matters. Social cards allow a bit more.
 - Open: always visible, or a small `tl;dr` label? Skip it on short pages?
 
-## 2. Estimated read time 💭
+## 2. Estimated read time ✅
+
+**Shipped 2026-12-17** in `nav.js` (`readClock`). Counted in the browser from `<main>`
+(230 wpm, +12 s per img/figure/pre), not precomputed: no drift, and `pages.json` can
+add it for the shell later. Shows beside the ladder in all three layouts: `~4 min` at
+the top, `~3 min left` while scrolling, `end` at the bottom; `4m` upright on the rain
+rail. Hidden when the page doesn't scroll (rechecked on resize via `ResizeObserver`).
+Each tick's tooltip gives its section's minutes. Only pages with a ladder (2+
+sections) get it, so elements has none. Notes as they were:
 
 Placed near the ladder (`nav.js` → `ladder()`).
 
@@ -268,61 +282,63 @@ appear in `../ideas/ck3r-ideas.txt` under "animate", next to the cursor ideas.
 
 ---
 
-## 6. Common UX/UI patterns (candidates) 💭
+## 6. Common UX/UI patterns (candidates) 🛠
 
-Patterns many sites use, beyond toys. ✔ = the site already has it.
+Patterns many sites use, beyond toys. ✔ = the site already has it. ✅ = shipped
+2026-12-17. → = belongs to a later step. ✋ = needs your content or a call.
 
 **Reading and long-form**
 - ✔ Copy-link `#` anchors on headings (`nav.js`)
 - ✔ Scroll-spy position marker (the ladder)
-- Table of contents that expands on wide screens and collapses into a "jump to" menu on
-  narrow ones
-- Reading progress bar (or the ladder fills as you go)
-- "Last updated" / "first published" dates with `<time>`, plus a changelog link
-- Footnotes or sidenotes that sit in the margin on wide screens and pop up on narrow ones
-- Hover previews for internal links (a summary card that pulls from the TL;DR)
-- Highlight-to-share: select text and get a link to that exact quote
-  (`#:~:text=` text fragments)
-- Back-to-top button that shows up after you scroll a long way
-- Print stylesheet (none yet): hide the nav, show link URLs after the link text
-- Copy buttons on code blocks: see section 8. `<kbd>` styling for key combos.
+- ✔ Table of contents / "jump to": the `#` crumb's section menu (and tree's "on this page")
+- ✔ Reading progress: the ladder, plus read time's "min left"
+- ✅ `<time datetime>` on privacy's "last changed" stamp. ✋ Dates on other pages, if wanted
+- ✋ Footnotes or sidenotes: no page has notes yet. Build it with the first page that does
+- → Hover previews for internal links: needs `pages.json` (shell, phase 2)
+- ✅ Highlight-to-share: select text in `<main>`, open share, "copy link to quote"
+  (`#:~:text=`, first and last four words for long quotes)
+- ✔ Back to top: the ladder's top tick
+- ✅ Print stylesheet: no nav or toys, white paper, link URLs after links, code unfolded
+- ✅ Copy buttons on code blocks (section 8). ✅ `<kbd>` styling.
 
 **Navigation and finding things**
-- Command palette (Ctrl/⌘+K): jump to any page or section, run toggles. Fits the
-  hotkeys toy.
-- Site search, client-side, over a small JSON index
-- Breadcrumbs
-- Previous / next links at the bottom of a page
-- "Related" or "see also" links
-- A `/now` page (what I'm working on now) and a `/uses` page (gear and tools)
-- A friendly 404 that suggests the closest page. ck3r's 404 is a puzzle stage, so maybe
-  hide the suggestion inside it.
+- → Command palette and site search: section 7
+- ✔ Breadcrumbs: the bar's trail
+- ✋ Previous / next and "related" links: with five pages, worth it? Your call
+- ✋ `/now` and `/uses` pages: need your words
+- ✅ The 404 suggests the closest page, as a "Nearest" line on its receipt (edit
+  distance to each page in `#site-pages`; nothing shown when nothing is close)
 
 **Preferences and comfort** (overlaps with the prefs dash)
 - ✔ Light/dark toggle
-- Text size and line-width controls, dyslexia-friendly font option
-- Reduce-motion toggle that overrides the device setting
-- A "reader mode" for the site's own pages
+- → Text size, line width, dyslexia-friendly font, reduce-motion override, reader mode:
+  the prefs dash (section 3)
 
 **Accessibility basics**
-- Skip-to-content link (none found)
-- Strong `:focus-visible` styles
-- Alt text and captions. An "accessibility statement" page next to /privacy.
+- ✅ Skip-to-content link on every page with a `<main>` (side columns are inserted after it)
+- ✅ `:focus-visible` outline now covers inputs, selects, textareas, summaries and
+  `[tabindex]`, not just links and buttons
+- ✔ Alt text: the site has no `<img>`; SVGs are `aria-hidden` or labelled
+- ✋ An "accessibility statement" page next to /privacy: needs your words
 
 **Sharing and metadata**
 - ✔ Copy-link row
-- Web Share API (`navigator.share`) on phones, copy-link fallback elsewhere
-- Per-page social card images (generated, with the page title in the image)
-- QR code for the current page (ties to the parked QArt work)
-- RSS/Atom feed, `rel="me"` links (Mastodon verification), `humans.txt`
+- ✔ Web Share API: share menu's "share…" row where `navigator.share` exists
+- ✋ Per-page social card images: a design job first
+- 🅿️ QR code for the current page (ties to the parked QArt work)
+- ✋ RSS/Atom feed: nothing to syndicate yet. ✔ `rel="me"` on the profile links (add
+  Mastodon if you get one). ✋ `humans.txt`: your words
 - ✔ `security.txt`, `llms.txt`
 
 **Small delights**
-- Status line in the footer: build date, page weight ("this page: 14 KB, 0 trackers")
+- ✅ Status line in the footer: "this page: 14 KB, 0 trackers", read from the browser's
+  own resource timing (counts requests to other origins; nothing stored or sent)
 - ✔ Console greeting (`site.js`). ✔ Konami code, which goes to the resolver. Still open:
-  ASCII art in `view-source:`.
-- Offline support (service worker) with a custom offline page
-- Smooth page-to-page transitions with the View Transitions API
+  ASCII art in `view-source:` ✋ (pick one from `../drafts/snippets/ascii-header.html`).
+- ✋ Offline support (service worker): caches pages on the device, so /privacy would
+  need a line, and a bad worker can pin a stale site. Your call
+- ✅ Page-to-page cross-fade: `@view-transition { navigation: auto }`, only without
+  reduced motion. Browsers without it just navigate
 
 ---
 
@@ -471,7 +487,14 @@ The site has 5 URLs in the sitemap and 8 HTML files. Options compared:
 
 ---
 
-## 8. Code displayer with copy 💭
+## 8. Code displayer with copy ✅
+
+**Shipped 2026-12-17:** `assets/code.js`, loaded by `site.js` only on a page with a
+`<pre class="code">`. Has copy (commands only for shell blocks), filename tab and
+download, line numbers, `data-lines` highlights, diff marks, wrap toggle, folding past
+30 lines, keyboard-scrollable `<pre>`, print styles. Test bench:
+`_drafts/code/index.html`. Not done: bookmarklet mode (waits for the toys). Notes as
+they were:
 
 A shared component for example code: toy details pages, bookmarklets, how-tos.
 
@@ -526,8 +549,8 @@ A shared component for example code: toy details pages, bookmarklets, how-tos.
 ## Suggested order
 
 1. Signals module, then **prefs dash**. Everything after it has an off switch to hook into.
-2. **TL;DR + read time.** Small, touches every page, and the sync tool handles the meta tags.
-3. **Code displayer.** Small, and toy details pages need it.
+2. ~~**TL;DR + read time.**~~ ✅ 2026-12-17
+3. ~~**Code displayer.**~~ ✅ 2026-12-17
 4. **Shell (command palette)**, phases 1–2. Needs `pages.json`, which shares the tool with the TL;DR work.
 5. **Toys:** the featured index and details-page template, then favicon (prototype
    exists) → title → cursor → keyboard.
@@ -539,7 +562,8 @@ A shared component for example code: toy details pages, bookmarklets, how-tos.
 
 ## Open questions
 
-- *(none right now)*
+- The ✋ items in section 6: which of them do you want, and the words for the ones that
+  need them (/now, /uses, accessibility statement, humans.txt, view-source art)?
 
 ---
 
@@ -583,3 +607,11 @@ A shared component for example code: toy details pages, bookmarklets, how-tos.
   server-only items stay samples). /privacy gets a line when v2 ships.
 - **2026-12-17:** Code displayer: no syntax colours for now. If added later, the tool
   approach first. No open questions left.
+- **2026-12-17:** Built sections 1, 2 and 8. Applied the five ledes; `site_pages.py`
+  now writes `description` and `og:description` from them and checks length. Read time
+  beside the ladder in bar, tree and rain. `assets/code.js` code displayer with a test
+  bench in `_drafts/code/`.
+- **2026-12-17:** Worked through section 6: skip links, wider focus outlines, print
+  stylesheet, View Transitions, `<kbd>`, `<time>` on privacy, quote links in share,
+  the 404 receipt's "Nearest" line, and the footer's page-weight line. Marked what the
+  site already had and what waits on a later step or on your words.

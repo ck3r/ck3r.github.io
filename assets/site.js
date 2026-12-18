@@ -177,6 +177,33 @@
     key.addEventListener("click", () => (now ? stopMarks() : playLetters(letters)));
   }
 
+  /* ---------- code blocks: assets/code.js, only where there are some ---------- */
+  if (document.querySelector("pre.code")) {
+    const s = document.createElement("script");
+    s.src = "/assets/code.js";
+    document.head.append(s);
+  }
+
+  /* ---------- the status line: what this page weighed, and where it came from ----------
+     Read from the browser's own timing of this visit; nothing is sent. */
+  const fine = document.querySelector(".foot .fine > span");
+  if (fine && window.performance?.getEntriesByType) {
+    const out = document.createElement("span");
+    out.className = "weight";
+    const weigh = () => {
+      const all = [...performance.getEntriesByType("navigation"), ...performance.getEntriesByType("resource")];
+      if (!all.length) return;
+      const bytes = all.reduce((sum, e) => sum + (e.encodedBodySize || 0), 0);
+      const elsewhere = all.filter((e) => !e.name.startsWith(location.origin) && /^https?:/.test(e.name)).length;
+      const kb = Math.max(1, Math.round(bytes / 1024));
+      out.textContent = `this page: ${kb} KB, ${elsewhere ? `${elsewhere} from elsewhere` : "0 trackers"}`;
+      out.title = elsewhere ? "requests to other sites on this visit" : "every byte came from ck3r.dev";
+      if (!out.isConnected) fine.append(" · ", out);
+    };
+    addEventListener("load", () => setTimeout(weigh, 0));
+    if (window.PerformanceObserver) try { new PerformanceObserver(weigh).observe({ type: "resource" }); } catch {}
+  }
+
   /* ---------- for the curious ---------- */
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let at = 0;

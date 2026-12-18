@@ -65,6 +65,11 @@ function make(tag, props = {}, html = "") {
   return e;
 }
 const attrs = (el, a) => { for (const [k, v] of Object.entries(a)) el.setAttribute(k, v); return el; };
+/* a side column goes first on the page, after the skip link */
+const atStart = el => {
+  const skip = document.querySelector("body > .skip");
+  if (skip) skip.after(el); else document.body.prepend(el);
+};
 const nameOf = label => make("span", { className: "name", textContent: label });
 
 /* ---------- the site, read from the page's own hidden list ---------- */
@@ -155,19 +160,64 @@ function followSections() {
   }
 }
 
+/* ---------- read time: shown by the ladder, only on a page that scrolls ---------- */
+
+const WPM = 230;
+/* words at WPM, and a little longer for each picture or block of code */
+const minutesIn = el => el
+  ? (el.innerText || "").split(/\s+/).filter(Boolean).length / WPM + el.querySelectorAll("img, figure, pre").length * 0.2
+  : 0;
+let total;                          /* counted once, when a ladder first asks */
+const clocks = [];                  /* one per ladder: bar, tree, rain */
+
+function readLeft() {
+  const room = root.scrollHeight - innerHeight;
+  const scrolls = room > 1;
+  const done = scrolls ? Math.min(1, Math.max(0, scrollY / room)) : 0;
+  const left = total * (1 - done);
+  let long, short;
+  if (scrollY <= 0) { long = `~${Math.max(1, Math.round(total))} min`; short = `${Math.max(1, Math.round(total))}m`; }
+  else if (done >= 0.995) { long = "end"; short = "end"; }
+  else if (left < 1) { long = "<1 min left"; short = "<1m"; }
+  else { long = `~${Math.ceil(left)} min left`; short = `${Math.ceil(left)}m`; }
+  for (const c of clocks) {
+    c.hidden = !scrolls;
+    c.querySelector(".rt-long").textContent = long;
+    c.querySelector(".rt-short").textContent = short;
+  }
+}
+
+function readClock() {
+  if (total === undefined) {
+    total = minutesIn(document.querySelector("main"));
+    let queued = false;
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; readLeft(); }); } };
+    addEventListener("scroll", later, { passive: true });
+    addEventListener("resize", later);
+    new ResizeObserver(later).observe(document.body);   /* the page grows or the phone turns */
+  }
+  const p = make("p", { className: "readtime", title: "reading time, at about 230 words a minute" });
+  p.append(make("span", { className: "rt-long" }), make("span", { className: "rt-short", "aria-hidden": "true" }));
+  clocks.push(p);
+  requestAnimationFrame(readLeft);
+  return p;
+}
+
 /* the position ladder: a tick for the top, then one a section; yours is long */
 function ladder() {
   const nav = make("nav", { className: "ladder" });
   nav.setAttribute("aria-label", "where you are on this page");
   const ol = make("ol", { className: "ticks" });
+  const clock = readClock();
   for (const s of [{ id: "", name: "top" }, ...SECTIONS]) {
-    const a = make("a", { href: s.id ? `#${s.id}` : "#", title: s.name });
+    const m = s.el ? Math.max(1, Math.round(minutesIn(s.el))) : 0;
+    const a = make("a", { href: s.id ? `#${s.id}` : "#", title: s.id ? `${s.name} · ${m} min` : `top · ~${Math.max(1, Math.round(total))} min to read` });
     a.dataset.sec = s.id;
     a.append(make("span", { className: "visually-hidden", textContent: s.name }));
     if (!s.id) a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", location.pathname); scrollTo({ top: 0, behavior: "smooth" }); });
     ol.appendChild(make("li")).append(a);
   }
-  nav.append(ol);
+  nav.append(ol, clock);
   onReading(now => {
     for (const a of ol.querySelectorAll("a")) {
       if (a.dataset.sec === (now ? now.id : "")) a.setAttribute("aria-current", "location");
@@ -387,12 +437,29 @@ function sectionCrumb(list) {
 
 /* ---------- share: this page's link (or the section you're reading) ---------- */
 
+/* text you selected on the page, as a link straight to it (#:~:text=) */
+function quoted() {
+  const sel = getSelection();
+  const main = document.querySelector("main");
+  if (!sel || sel.isCollapsed || !main?.contains(sel.anchorNode) || !main.contains(sel.focusNode)) return null;
+  const text = sel.toString().replace(/\s+/g, " ").trim();
+  if (text.length < 3) return null;
+  const enc = s => encodeURIComponent(s).replace(/-/g, "%2D").replace(/,/g, "%2C");
+  const words = text.split(" ");
+  /* a long quote: its first and last few words, the browser finds what's between */
+  const frag = words.length > 10 ? `${enc(words.slice(0, 4).join(" "))},${enc(words.slice(-4).join(" "))}` : enc(text);
+  return { text, link: `${location.href.replace(/#.*$/, "")}#:~:text=${frag}` };
+}
+
 function addShare(right) {
   if (!right || right.querySelector(".share-toggle")) return;
   const b = make("button", { type: "button", className: "share-toggle", textContent: "share" });
   attrs(b, { "aria-expanded": "false", "aria-controls": "crumb-menu" });
   right.prepend(b);
+  let quote = null;
+  b.addEventListener("pointerdown", () => { quote = quoted(); });   /* before the click can move the selection */
   b.addEventListener("click", () => open(b, box => {
+    quote ??= quoted();
     const link = linkTo(reading?.id);
     const ul = make("ul", { className: "crumb-list" });
     const note = make("p", { className: "crumb-note" });
@@ -407,7 +474,14 @@ function addShare(right) {
     row("copy link", link.replace(/^https?:\/\//, ""), async () => {
       try { await navigator.clipboard.writeText(link); note.textContent = "copied"; } catch { note.textContent = "couldn't copy"; }
     });
+    if (quote) {
+      const q = quote;
+      row("copy link to quote", `“${q.text.length > 28 ? q.text.slice(0, 27) + "…" : q.text}”`, async () => {
+        try { await navigator.clipboard.writeText(q.link); note.textContent = "copied: opens at the quote"; } catch { note.textContent = "couldn't copy"; }
+      });
+    }
     if (navigator.share) row("share…", "", () => navigator.share({ title: document.title, url: link }).catch(() => { }));
+    quote = null;
     box.append(ul, note);
   }));
 }
@@ -509,7 +583,7 @@ function buildTree() {
   aside.append(head, nav);
   if (SECTIONS.length) aside.append(ladder());
   aside.append(make("div", { className: "side-foot" }));
-  document.body.prepend(aside);
+  atStart(aside);
   return aside;
 }
 
@@ -620,7 +694,7 @@ function buildRain() {
   if (ticks) side.append(ticks);
   const foot = make("div", { className: "side-foot" });
   side.append(foot);
-  document.body.prepend(side);
+  atStart(side);
 
   /* ----- behaviour, as in the mockup ----- */
   let openRow = null, opened = null;

@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="page">
 
   <header class="top">
@@ -51,7 +52,7 @@
     </div>
   </header>
 
-  <main class="lost">
+  <main id="main" class="lost">
     <section>
       <h1 class="wordmark">404</h1>
       <p class="lede">Nothing at this address. Not lost, just not found.</p>
@@ -96,6 +97,39 @@
     document.getElementById("req").textContent = path.length > 40 ? path.slice(0, 39) + "…" : path;
     document.getElementById("when").textContent = new Date().toTimeString().slice(0, 8);
     document.getElementById("report").href += "&body=" + encodeURIComponent("Missing page: " + location.href);
+  })();
+
+  // The receipt's one suggestion: the page whose address is closest to the one asked for.
+  (function () {
+    var asked = location.pathname.toLowerCase().replace(/index\.html$/, "").replace(/\.html$/, "/").replace(/\/?$/, "/");
+    var dist = function (a, b) {
+      var row = [], i, j, prev, tmp;
+      for (j = 0; j <= b.length; j++) row[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        prev = row[0]; row[0] = i;
+        for (j = 1; j <= b.length; j++) {
+          tmp = row[j];
+          row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return row[b.length];
+    };
+    var best = null, bestD = Infinity;
+    document.querySelectorAll("#site-pages li:not([data-ext]):not([data-aside]) > a").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (href === "/" || href.indexOf("#") >= 0) return;
+      var d = dist(asked, href);
+      if (d < bestD) { bestD = d; best = a; }
+    });
+    if (!best || bestD > Math.max(2, Math.floor(best.getAttribute("href").length / 3))) return;
+    var items = document.querySelector(".receipt dl dd:nth-of-type(3)");
+    var dt = document.createElement("dt"), dd = document.createElement("dd"), link = document.createElement("a");
+    dt.textContent = "Nearest";
+    link.href = best.getAttribute("href");
+    link.textContent = best.getAttribute("href");
+    dd.append(link);
+    items.after(dt, dd);
   })();
 </script>
 <script src="/assets/site.js" defer></script>

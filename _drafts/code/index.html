@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code blocks — draft</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!-- A test bench for assets/code.js. In _drafts, so Jekyll never publishes it. -->
+<div class="page">
+<main class="doc">
+<section>
+  <h1 class="title">Code blocks</h1>
+  <p class="lede">Every option of the code displayer, on one page.</p>
+</section>
+<section class="prose">
+<p>A shell block: copy takes the commands only. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> after selecting to compare.</p>
+<pre class="code" data-lang="bash"><code>$ python _tools/site_pages.py --check
+all pages up to date
+$ git status --short
+ M assets/nav.js</code></pre>
+<p>With a filename, highlighted lines and download:</p>
+<pre class="code" data-lang="js" data-file="greet.js" data-lines="2-3"><code>function greet(name) {
+  const line = `Hello, ${name} &lt;h@ck3r.dev&gt;`;
+  console.log(line);
+}
+greet("World");</code></pre>
+<p>A diff:</p>
+<pre class="code" data-lang="diff"><code> &lt;p class="lede"&gt;
+-Small tools for signals, codes, and the odd corners of the web.
++ck3r makes small tools for signals, codes, and the odd corners of the web, like dot-da.sh and wxr.fm.
+ &lt;/p&gt;</code></pre>
+<p>A long line, no numbers, wrapped from the start:</p>
+<pre class="code" data-lang="txt" data-numbers="off" data-wrap><code>This line is deliberately long so that it runs past the edge of the box and shows what wrapping does to it, with nothing hidden off to the right where a keyboard user can't reach.</code></pre>
+<p>A long block that folds:</p>
+<pre class="code" data-lang="txt"><code>line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42</code></pre>
+</section>
+</main>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
