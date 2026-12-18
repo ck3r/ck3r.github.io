@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now — ck3r</title>
+<meta name="description" content="What ck3r is working on now: dot-da.sh, wxr.fm, vanitee and this site. Updated when something changes.">
+<link rel="canonical" href="https://ck3r.dev/now/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/now/">
+<meta property="og:title" content="Now — ck3r">
+<meta property="og:description" content="What ck3r is working on now: dot-da.sh, wxr.fm, vanitee and this site. Updated when something changes.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">NOW</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/now/">NOW</a></li>
+      <li><a href="/uses/">USES</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+
+    <section>
+      <h1 class="title">Now</h1>
+      <p class="lede">What ck3r is working on now: dot-da.sh, wxr.fm, vanitee and this site. Updated when something changes.</p>
+      <p class="stamp">Updated <time datetime="2026-12-17">17 December 2026</time></p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 class="section-head" id="projects-h" data-topic="projects"><span>Projects</span><span>On the bench</span></h2>
+      <ol class="index">
+        <li>
+          <div class="row">
+            <span class="num">01</span>
+            <a class="name" href="https://dot-da.sh/">dot-da.sh</a>
+            <span class="meta">Morse</span>
+            <span class="desc">The big refactor is done: the station sits at the root, the code is split into modules, and the heavy parts load only when needed. Next: the browser extension into the stores, the watch app on Garmin, and lifting the Morse core out on its own so other stations can use it.</span>
+          </div>
+        </li>
+        <li>
+          <div class="row">
+            <span class="num">02</span>
+            <a class="name" href="https://wxr.fm/">wxr.fm</a>
+            <span class="meta">Weather</span>
+            <span class="desc">Moving from GitHub Pages to Cloudflare, so the site and its API come from one place. Then building a weather station of its own: first a cheap radio dongle to hear the sensors already around, then a sensor board, then a mesh radio link.</span>
+          </div>
+        </li>
+        <li>
+          <div class="row soon">
+            <span class="num">03</span>
+            <span class="name">vanitee</span>
+            <span class="meta">in progress</span>
+            <span class="desc">A vanity format engine: ideas and scores for callsigns, handles, licence plates and phone numbers.</span>
+          </div>
+        </li>
+        <li>
+          <div class="row">
+            <span class="num">04</span>
+            <a class="name" href="/">ck3r.dev</a>
+            <span class="meta">This site</span>
+            <span class="desc">Just added: reading time, code blocks, and links that open at a quote. Next: a shell you can open on any page with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>, then a page for your browser's preferences, then a cabinet of small browser toys.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 class="section-head" id="about-h" data-topic="about this page"><span>About</span><span>This page</span></h2>
+      <div class="prose">
+        <p>A now page says what someone is focused on at the moment, instead of everything they've ever done. The idea is <a href="https://nownownow.com/about">Derek Sivers's</a>.</p>
+        <p>Nothing here is a promise. For the tools behind all of it, see <a href="/uses/">/uses</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/privacy/">privacy</a> · <a href="mailto:h@ck3r.dev">h@ck3r.dev</a></span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

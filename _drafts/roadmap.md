@@ -305,7 +305,8 @@ Patterns many sites use, beyond toys. ✔ = the site already has it. ✅ = shipp
 - → Command palette and site search: section 7
 - ✔ Breadcrumbs: the bar's trail
 - ✋ Previous / next and "related" links: with five pages, worth it? Your call
-- ✋ `/now` and `/uses` pages: need your words
+- ✅ `/now` and `/uses` pages (2026-12-17), drafted from the project notes. Keep /now's
+  date current; it's in the stamp and the `<time>`.
 - ✅ The 404 suggests the closest page, as a "Nearest" line on its receipt (edit
   distance to each page in `#site-pages`; nothing shown when nothing is close)
 
@@ -563,7 +564,7 @@ A shared component for example code: toy details pages, bookmarklets, how-tos.
 ## Open questions
 
 - The ✋ items in section 6: which of them do you want, and the words for the ones that
-  need them (/now, /uses, accessibility statement, humans.txt, view-source art)?
+  need them (accessibility statement, humans.txt, view-source art)?
 
 ---
 
@@ -615,3 +616,5 @@ A shared component for example code: toy details pages, bookmarklets, how-tos.
   stylesheet, View Transitions, `<kbd>`, `<time>` on privacy, quote links in share,
   the 404 receipt's "Nearest" line, and the footer's page-weight line. Marked what the
   site already had and what waits on a later step or on your words.
+- **2026-12-17:** Added /now and /uses, in the site list between ELEMENTS and SUPPORT,
+  with clock and wrench icons.

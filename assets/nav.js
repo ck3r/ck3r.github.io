@@ -39,6 +39,8 @@ const ICON = {
   "WXR.FM": `<path d="M1 8c2-4 3-4 5 0s3 4 5 0 3-4 4 0" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   CONTACT: `<path d="M2 4h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2 4 6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   ELEMENTS: `<path d="M2 2h3v12H2zM11 2h3v12h-3zM6 8h4v6H6z" fill="currentColor"/>`,
+  NOW: `<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
+  USES: `<path d="M2 12.5 8.5 6M10 2.5a3.5 3.5 0 1 0 3.5 3.5l-2 .5-1.5-1.5.5-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
   SUPPORT: `<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   PRIVACY: `<path d="M3 7h10v7H3z" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   SOURCE: `<path d="M6 4 2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/>`,

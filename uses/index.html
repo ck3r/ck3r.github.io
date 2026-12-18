@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uses — ck3r</title>
+<meta name="description" content="The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
+<link rel="canonical" href="https://ck3r.dev/uses/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ck3r.dev/uses/">
+<meta property="og:title" content="Uses — ck3r">
+<meta property="og:description" content="The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
+<meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    var n; try { n = localStorage.getItem("nav"); } catch (e) {}
+    document.documentElement.dataset.nav = n === "tree" || n === "rain" ? n : "bar";
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="top">
+    <nav class="crumbs" aria-label="where you are">
+      <ol>
+        <li><a href="/" class="home">ck3r.dev</a></li>
+        <li class="here"><span data-crumb="here"><span class="crumb-name">USES</span></span></li>
+      </ol>
+    </nav>
+    <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
+    <ul id="site-pages" hidden>
+      <li><a href="/">INDEX</a></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li><a href="/contact/">CONTACT</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/elements/">ELEMENTS</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/now/">NOW</a></li>
+      <li><a href="/uses/">USES</a></li>
+      <li class="rule" role="separator"></li>
+      <li><a href="/support/">SUPPORT</a></li>
+      <li><a href="/privacy/">PRIVACY</a></li>
+      <li class="rule" role="separator"></li>
+      <li data-ext><a href="https://github.com/ck3r/ck3r.github.io">SOURCE</a></li>
+    </ul>
+    <!-- /site-pages -->
+    <div class="top-right">
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Lights">
+        <span class="track" aria-hidden="true"></span><span class="word">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+
+    <section>
+      <h1 class="title">Uses</h1>
+      <p class="lede">The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.</p>
+      <p class="stamp">Updated <time datetime="2026-12-17">17 December 2026</time></p>
+    </section>
+
+    <section id="web" aria-labelledby="web-h">
+      <h2 class="section-head" id="web-h" data-topic="the web"><span>The web</span><span>How the sites are made</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Plain HTML, CSS and JavaScript.</strong> No framework and no build step. What's in the repository is what your browser gets.</li>
+          <li><strong>Small scripts instead of a build.</strong> Python for this site (the page list, the sitemap and each page's description) and Node for dot-da.sh. They edit the files in place, and a check mode says when something has drifted.</li>
+          <li><strong>Type checks without TypeScript code.</strong> dot-da.sh is plain JavaScript with type notes in comments, checked by the TypeScript compiler.</li>
+          <li><strong>Playwright</strong> runs dot-da.sh's checks in a real browser.</li>
+          <li><strong>No web fonts.</strong> Times New Roman for headings, your system's sans-serif and monospace for everything else.</li>
+          <li><strong>vanitee is the exception:</strong> Next.js and Tailwind.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hosting" aria-labelledby="hosting-h">
+      <h2 class="section-head" id="hosting-h" data-topic="hosting"><span>Hosting</span><span>Where it runs</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>GitHub Pages</strong> serves ck3r.dev and dot-da.sh. The source is on <a href="https://github.com/ck3r">GitHub</a>.</li>
+          <li><strong>Cloudflare Workers</strong> make dot-da.sh's link previews and files, and run wxr.fm's API.</li>
+          <li><strong>Proton</strong> hosts the mail for <a href="mailto:h@ck3r.dev">h@ck3r.dev</a>.</li>
+          <li><strong>No analytics, anywhere.</strong> Nothing to install, so nothing to list here. See <a href="/privacy/">/privacy</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-h">
+      <h2 class="section-head" id="apps-h" data-topic="apps and watches"><span>Apps</span><span>Off the web</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Capacitor</strong> wraps dot-da.sh as an Android app.</li>
+          <li><strong>Connect IQ and Monkey C</strong> for the Garmin watch app, tried and tuned on a fēnix 6.</li>
+          <li><strong>A browser extension</strong> for Chrome and Edge, from the same code as the station.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="desk" aria-labelledby="desk-h">
+      <h2 class="section-head" id="desk-h" data-topic="the desk"><span>The desk</span><span>Writing the code</span></h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Windows 11</strong>, with PowerShell and Git Bash side by side.</li>
+          <li><strong>Git</strong>, one repository per project.</li>
+          <li><strong>Claude Code</strong> as a pair programmer.</li>
+        </ul>
+        <p>For what all of this is being used on right now, see <a href="/now/">/now</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="fine">
+      <span>copyleft 2026 · all wrongs reserved</span>
+      <span><a href="/privacy/">privacy</a> · <a href="mailto:h@ck3r.dev">h@ck3r.dev</a></span>
+    </div>
+  </footer>
+
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>
