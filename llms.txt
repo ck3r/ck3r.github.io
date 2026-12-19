@@ -6,6 +6,7 @@
 
 - [dot-da.sh](https://dot-da.sh/): Morse code station, reference, and practice game. Free, works offline, no tracking.
 - [wxr.fm](https://wxr.fm/): Real-time weather signals for personal weather stations and mesh networks.
+- [iamwork.ing](https://iamwork.ing/): Status light for your desk, a USB light set from the browser, an extension or a script. Free, works offline, no tracking.
 
 ## Contact
 

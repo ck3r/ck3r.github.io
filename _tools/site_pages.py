@@ -36,6 +36,7 @@ SITE = [
     ("/#index", "APPS", "aside", [
         ("https://dot-da.sh/", "DOT-DA.SH", "ext", None),
         ("https://wxr.fm/", "WXR.FM", "ext", None),
+        ("https://iamwork.ing/", "IAMWORK.ING", "ext", None),
     ]),
     ("/contact/", "CONTACT", "", None),
     None,

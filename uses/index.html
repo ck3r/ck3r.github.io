@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uses — ck3r</title>
-<meta name="description" content="The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
+<meta name="description" content="The tools ck3r uses to build dot-da.sh, wxr.fm, iamwork.ing and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
 <link rel="canonical" href="https://ck3r.dev/uses/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ck3r.dev/uses/">
 <meta property="og:title" content="Uses — ck3r">
-<meta property="og:description" content="The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
+<meta property="og:description" content="The tools ck3r uses to build dot-da.sh, wxr.fm, iamwork.ing and this site: mostly plain HTML, CSS and JavaScript, with no build step.">
 <meta name="theme-color" content="#d7d7d5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cpath d='M3 3h1v10H3zM5 3h2v10H5zM8 3h1v10H8zM11 3h2v10h-2z' fill='%23fff'/%3E%3C/svg%3E">
@@ -38,7 +38,7 @@
     <!-- site-pages: every page as a plain link, for readers with no script and for search engines. The bar's menu opens this list (assets/nav.js). Written by _tools/site_pages.py: don't edit by hand -->
     <ul id="site-pages" hidden>
       <li><a href="/">INDEX</a></li>
-      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li></ul></li>
+      <li data-aside><a href="/#index">APPS</a><ul><li data-ext><a href="https://dot-da.sh/">DOT-DA.SH</a></li><li data-ext><a href="https://wxr.fm/">WXR.FM</a></li><li data-ext><a href="https://iamwork.ing/">IAMWORK.ING</a></li></ul></li>
       <li><a href="/contact/">CONTACT</a></li>
       <li class="rule" role="separator"></li>
       <li><a href="/elements/">ELEMENTS</a></li>
@@ -63,8 +63,8 @@
 
     <section>
       <h1 class="title">Uses</h1>
-      <p class="lede">The tools ck3r uses to build dot-da.sh, wxr.fm and this site: mostly plain HTML, CSS and JavaScript, with no build step.</p>
-      <p class="stamp">Updated <time datetime="2026-12-17">17 December 2026</time></p>
+      <p class="lede">The tools ck3r uses to build dot-da.sh, wxr.fm, iamwork.ing and this site: mostly plain HTML, CSS and JavaScript, with no build step.</p>
+      <p class="stamp">Updated <time datetime="2026-12-19">19 December 2026</time></p>
     </section>
 
     <section id="web" aria-labelledby="web-h">
@@ -74,7 +74,7 @@
           <li><strong>Plain HTML, CSS and JavaScript.</strong> No framework and no build step. What's in the repository is what your browser gets.</li>
           <li><strong>Small scripts instead of a build.</strong> Python for this site (the page list, the sitemap and each page's description) and Node for dot-da.sh. They edit the files in place, and a check mode says when something has drifted.</li>
           <li><strong>Type checks without TypeScript code.</strong> dot-da.sh is plain JavaScript with type notes in comments, checked by the TypeScript compiler.</li>
-          <li><strong>Playwright</strong> runs dot-da.sh's checks in a real browser.</li>
+          <li><strong>Playwright</strong> runs dot-da.sh's checks in a real browser. iamwork.ing uses Node's own test runner.</li>
           <li><strong>No web fonts.</strong> Times New Roman for headings, your system's sans-serif and monospace for everything else.</li>
           <li><strong>vanitee is the exception:</strong> Next.js and Tailwind.</li>
         </ul>
@@ -85,7 +85,7 @@
       <h2 class="section-head" id="hosting-h" data-topic="hosting"><span>Hosting</span><span>Where it runs</span></h2>
       <div class="prose">
         <ul>
-          <li><strong>GitHub Pages</strong> serves ck3r.dev and dot-da.sh. The source is on <a href="https://github.com/ck3r">GitHub</a>.</li>
+          <li><strong>GitHub Pages</strong> serves ck3r.dev, dot-da.sh and iamwork.ing. The source is on <a href="https://github.com/ck3r">GitHub</a>.</li>
           <li><strong>Cloudflare Workers</strong> make dot-da.sh's link previews and files, and run wxr.fm's API.</li>
           <li><strong>Proton</strong> hosts the mail for <a href="mailto:h@ck3r.dev">h@ck3r.dev</a>.</li>
           <li><strong>No analytics, anywhere.</strong> Nothing to install, so nothing to list here. See <a href="/privacy/">/privacy</a>.</li>
@@ -99,7 +99,8 @@
         <ul>
           <li><strong>Capacitor</strong> wraps dot-da.sh as an Android app.</li>
           <li><strong>Connect IQ and Monkey C</strong> for the Garmin watch app, tried and tuned on a fēnix 6.</li>
-          <li><strong>A browser extension</strong> for Chrome and Edge, from the same code as the station.</li>
+          <li><strong>Web Serial</strong> lets iamwork.ing set a USB light straight from the browser. A small Node helper does it for other programs.</li>
+          <li><strong>Browser extensions</strong> for Chrome and Edge, sharing code with dot-da.sh and iamwork.ing.</li>
         </ul>
       </div>
     </section>

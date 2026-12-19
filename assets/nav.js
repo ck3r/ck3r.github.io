@@ -37,6 +37,7 @@ const ICON = {
   APPS: `<path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/>`,
   "DOT-DA.SH": `<circle cx="4" cy="8" r="2" fill="currentColor"/><path d="M8 7h7v2H8z" fill="currentColor"/>`,
   "WXR.FM": `<path d="M1 8c2-4 3-4 5 0s3 4 5 0 3-4 4 0" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
+  "IAMWORK.ING": `<circle cx="8" cy="5.5" r="3.5" fill="currentColor"/><path d="M8 9v5M5 14h6" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   CONTACT: `<path d="M2 4h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2 4 6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
   ELEMENTS: `<path d="M2 2h3v12H2zM11 2h3v12h-3zM6 8h4v6H6z" fill="currentColor"/>`,
   NOW: `<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>`,
